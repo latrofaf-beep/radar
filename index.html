@@ -171,7 +171,7 @@ function art(n){const h=hs(n.id),a=h%60,S=SECTIONS[n.s];
  return `<div class="thumb">${fb}</div>`}
 function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id];
  return `<article class="card" style="background:${S.g}">
- <div class="top"><span class="tag" style="visibility:hidden"></span><span class="flag ${n.real?"real":""}">${n.real?"Verificata":"Esempio · non reale"}</span></div>
+ <div class="top"><span class="tag" style="visibility:hidden"></span><span class="flag ${n.real?"real":""}">${n.real?"Notizia vera":"Anteprima · sezione in arrivo"}</span></div>
  <div class="hd">${art(n)}<div class="emoji">${S.e}</div><div class="tag" style="font-size:11px;padding:5px 9px">${S.e} ${S.n}</div></div><h2>${esc(n.t)}</h2><p class="body">${esc(n.b)}</p>
  <div class="src">${n.url?`dal <b>${esc(n.src)}</b> · ${n.d} · <a href="${n.url}" target="_blank" rel="noopener">leggi l'originale ↗</a>`:"Scheda dimostrativa"}</div>
  <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}
@@ -187,7 +187,7 @@ function renderPrefs(){const tot=Object.values(st.votes).length;
  $("#prefs").innerHTML=`<h1>Profilo</h1>
  <div class="set"><b>Aspetto</b>Chiaro o scuro.<br><button onclick="tg('light')">Chiaro</button> <button onclick="tg('dark')">Scuro</button> <button onclick="tg(null)">Automatico</button></div>
  <div class="set"><b>Cosa hai insegnato al feed (${tot} voti)</b>${rows}<small style="color:var(--mute)">“Mi interessa” fa salire la sezione, “Non mi interessa” la fa scendere.</small></div>
- <div class="set"><b>Come funziona oggi</b>Questa è la <b>versione prototipo</b>: le notizie verdi “Verificata” sono vere (lette alla fonte il 23/12/2026), quelle gialle “Esempio” mostrano solo come sarà la sezione. L'aggiornamento automatico quotidiano da feed RSS richiede la pubblicazione su un indirizzo web proprio (vedi file <code>pipeline/</code>).</div>
+ <div class="set"><b>Come funziona oggi</b>Questa è la <b>versione prototipo</b>: le notizie verdi “Notizia vera” sono vere (lette alla fonte il 23/12/2026), quelle gialle “Esempio” mostrano solo come sarà la sezione. L'aggiornamento automatico quotidiano da feed RSS richiede la pubblicazione su un indirizzo web proprio (vedi file <code>pipeline/</code>).</div>
  <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• La traduzione gratuita automatica è meno precisa di quella umana: controlla sempre l'originale.<br>• Su iPhone le notifiche push da app sulla Home funzionano da iOS 16.4, solo dopo aver aggiunto l'app alla Home e dato il permesso.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
  <div class="set"><button onclick="if(confirm('Cancellare salvati e voti?')){st={saved:[],votes:{},theme:st.theme};save();renderAll()}">Azzera dati</button></div>`}
 function tg(t){st.theme=t;save();theme()}
@@ -209,7 +209,7 @@ function closeLi(){$("#li").classList.remove("on")}
 $("#liCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#liText").value);toast("Testo copiato")}catch(e){$("#liText").select();toast("Tieni premuto e scegli Copia")}};
 $("#liImgCopy").onclick=()=>$("#liImg").toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);toast("Immagine copiata")}catch(e){toast("Tieni premuta l'immagine → Salva in Foto")}});
 /* notizie del giorno, se la pipeline è attiva */
-fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){items=j.concat(NEWS.filter(n=>n.real));renderAll()}}).catch(()=>{});
+fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){const have=new Set(j.map(n=>n.s));items=j.concat(NEWS.filter(n=>n.real&&!j.some(x=>x.id===n.id)),NEWS.filter(n=>!n.real&&!have.has(n.s)&&!NEWS.some(m=>m.real&&m.s===n.s)));renderAll()}}).catch(()=>{});
 theme();chips();renderAll();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

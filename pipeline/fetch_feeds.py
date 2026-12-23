@@ -1,11 +1,13 @@
 """Genera feed.json: legge i feed RSS, traduce titolo/descrizione in italiano (MyMemory, gratuito, limitato)
 e assegna la sezione per parole chiave. NON testato in produzione: da provare alla prima installazione."""
 import json, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET, hashlib, datetime
-FEEDS = {  # sezione: [(nome fonte, url RSS)]  -> da verificare/estendere
- "energia":[("ARERA","https://www.arera.it/rss/comunicati.xml")],
- "ai":[("The Verge AI","https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),("MIT Tech Review","https://www.technologyreview.com/feed/")],
- "estero":[("Utility Dive","https://www.utilitydive.com/feeds/news/")],
+FEEDS = {  # sezione: [(nome fonte, url RSS, lingua)]
+ "estero":[("Utility Dive","https://www.utilitydive.com/feeds/news/","en")],
+ "telefonia":[("Punto Informatico","https://www.punto-informatico.it/feed/","it")],
+ "energia":[("ANSA Economia","https://www.ansa.it/sito/notizie/economia/economia_rss.xml","it")],
+ "ai":[("MIT Technology Review","https://www.technologyreview.com/feed/","en")],
 }
+KW={"telefonia":["mobile","5g","iliad","tim","windtre","vodafone","fastweb","agcom","operator","smartphone"],"energia":["energia","luce","gas","bollett","arera","net-zero","rinnovabil"],"ai":["ai","intelligenza artificiale","chatgpt","claude","gemini","openai","anthropic"],"estero":["utility","energy","grid","retail","heat pump","tariff","ev "]}
 MAX_TOTAL = 30
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"radar-feed"}), timeout=20).read()
@@ -25,15 +27,20 @@ def thumb(it):
 def clean(s): return re.sub(r"<[^>]+>", "", s or "").strip()
 out = []
 for sec, feeds in FEEDS.items():
-    for name, url in feeds:
+    for name, url, lang in feeds:
         try: root = ET.fromstring(get(url))
         except Exception as e: print("skip", url, e, file=sys.stderr); continue
         for it in root.iter("item"):
             if len([o for o in out if o["s"]==sec]) >= 5: break
+            if not any(k in ((it.findtext('title') or '')+(it.findtext('description') or '')).lower() for k in KW[sec]): continue
             title, link = clean(it.findtext("title")), it.findtext("link") or ""
             desc = clean(it.findtext("description"))[:400]
-            out.append({"id":hashlib.md5(link.encode()).hexdigest()[:8],"s":sec,"real":True,"t":tr(title),"b":tr(desc) or "Apri l'originale per il testo.",
+            out.append({"id":hashlib.md5(link.encode()).hexdigest()[:8],"s":sec,"real":True,"t":(tr(title) if lang=='en' else title),"b":(tr(desc) if lang=="en" else desc) or "Apri l'originale per il testo.",
               "img":thumb(it),"src":name,"art":name,"url":link,"d":datetime.date.today().strftime("%d/%m/%Y"),
               "why":"Notizia dalla fonte che segui in questa sezione (la riga personalizzata richiede un passaggio IA, vedi README)."})
+try: old = json.load(open("feed.json"))
+except Exception: old = []
+ids = {o["id"] for o in out}
+out = out + [o for o in old if o["id"] not in ids]
 json.dump(out[:MAX_TOTAL], open("feed.json","w"), ensure_ascii=False, indent=1)
 print(len(out[:MAX_TOTAL]), "notizie")
