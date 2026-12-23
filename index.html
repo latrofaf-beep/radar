@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Radar · le tue notizie</title>
+<meta name="claude:search" content="App di notizie personale in stile social: feed verticale a scorrimento con notizie tradotte in italiano su energia, telefonia, noleggio, intelligenza artificiale, salute e finanza. Si salvano, cercano e condividono su WhatsApp; genera bozze di post LinkedIn. Tema chiaro e scuro, pensata per iPhone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="theme-color" content="#0b0d14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--ink:#12141d;--mute:#6b7087;--line:#e3e5ef;--glass:rgba(255,255,255,.78);--acc:#5b5bf0}
+[data-t=dark]{--bg:#0b0d14;--card:#151826;--ink:#f1f2f8;--mute:#9a9fb8;--line:#262a3d;--glass:rgba(21,24,38,.78)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{padding:calc(env(safe-area-inset-top) + 10px) 0 6px;z-index:5}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:0 18px 8px}
+.brand b{font-size:22px;letter-spacing:-.5px}.brand b i{font-style:normal;background:linear-gradient(120deg,#5b5bf0,#ff5fa2);-webkit-background-clip:text;color:transparent}
+.brand small{color:var(--mute);font-size:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+#feed{overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:6px 14px calc(96px + env(safe-area-inset-bottom))}
+.card{scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100% - 4px);margin-bottom:14px;border-radius:30px;padding:22px 22px 18px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -18px rgba(20,20,60,.45)}
+.card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-110px;top:-110px;background:rgba(255,255,255,.14)}
+.card::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;left:-80px;bottom:90px;background:rgba(255,255,255,.08)}
+.card>*{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:rgba(255,255,255,.2);padding:6px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.flag{font-size:11.5px;font-weight:700;background:#ffd24a;color:#3a2a00;padding:5px 9px;border-radius:99px}
+.flag.real{background:#7dffb3;color:#073b1d}
+.emoji{font-size:54px;margin:18px 0 6px}
+h2{font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:0 0 12px;font-weight:800}
+.body{font-size:16px;line-height:1.45;opacity:.95;margin:0 0 14px}
+.src{font-size:13px;opacity:.9;margin-bottom:12px}.src a{color:#fff;font-weight:700}
+.why{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.4;backdrop-filter:blur(8px)}
+.why b{display:block;font-size:11px;letter-spacing:.7px;text-transform:uppercase;opacity:.85;margin-bottom:3px}
+.extra{margin-top:10px;background:rgba(0,0,0,.22);border-radius:16px;padding:11px 13px;font-size:13px;line-height:1.4}
+.spacer{flex:1}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.acts button,.acts a{flex:1;min-width:0;padding:11px 6px;border-radius:15px;background:rgba(255,255,255,.2);font-size:13px;font-weight:700;text-align:center;text-decoration:none;color:#fff;backdrop-filter:blur(6px);white-space:nowrap}
+.acts .on{background:#fff;color:#222}
+nav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--line);border-radius:26px;padding:6px;z-index:9;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+nav button{flex:1;padding:9px 0 7px;border-radius:20px;font-size:11px;font-weight:700;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{background:var(--ink);color:var(--bg)}
+.page{overflow-y:auto;padding:8px 18px calc(110px + env(safe-area-inset-bottom))}
+.page h1{font-size:26px;letter-spacing:-.5px;margin:6px 0 12px}
+input[type=search]{width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin-bottom:12px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.row h3{margin:4px 0 4px;font-size:16px;line-height:1.25}.row p{margin:0;color:var(--mute);font-size:13px}
+.row .acts button,.row .acts a{background:var(--bg);color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:40px 10px;line-height:1.5}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;font-size:14px;line-height:1.45}
+.set b{display:block;margin-bottom:4px}.set button{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:4px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5b5bf0,#ff5fa2)}
+.sheet{position:fixed;inset:0;background:rgba(5,6,12,.55);display:none;align-items:flex-end;z-index:20}.sheet.on{display:flex}
+.sheet>div{background:var(--card);width:100%;max-height:90%;overflow:auto;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.sheet textarea{width:100%;height:170px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:15px/1.4 inherit;resize:none}
+.sheet canvas{width:100%;border-radius:16px;margin:10px 0;display:block}
+.sheet .big{width:100%;padding:14px;border-radius:15px;background:linear-gradient(120deg,#5b5bf0,#ff5fa2);color:#fff;font-weight:800;margin-top:8px}
+.sheet small{color:var(--mute);display:block;line-height:1.4;margin-top:6px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:30;opacity:0;transition:.25s;pointer-events:none}.toast.on{opacity:1}
+.thumb{width:88px;height:88px;border-radius:22px;overflow:hidden;flex:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15)}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.hd{display:flex;gap:14px;align-items:center;margin:16px 0 12px}.hd .emoji{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div class="brand"><b>Radar<i>.</i></b><small id="count"></small></div>
+  <div class="chips" id="chips"></div>
+ </header>
+ <main>
+  <section class="view on" id="feed"></section>
+  <section class="view page" id="saved"><h1>Archivio</h1><input type="search" id="q" placeholder="Cerca nelle notizie salvate…"><div id="savedList"></div></section>
+  <section class="view page" id="prefs"></section>
+ </main>
+ <nav>
+  <button data-v="feed" class="on"><span>✦</span>Per te</button>
+  <button data-v="saved"><span>🔖</span>Archivio</button>
+  <button data-v="prefs"><span>⚙︎</span>Profilo</button>
+ </nav>
+</div>
+<div class="sheet" id="li"><div>
+ <b style="font-size:18px">Post LinkedIn</b>
+ <small>Bozza da rivedere: leggila e adattala prima di pubblicare. Niente viene pubblicato in automatico.</small>
+ <textarea id="liText"></textarea>
+ <button class="big" id="liCopy">Copia testo</button>
+ <canvas id="liImg" width="1080" height="1080"></canvas>
+ <button class="big" id="liImgCopy">Copia immagine</button>
+ <small>Se “Copia immagine” non funziona su iPhone: tieni premuto sull'immagine e scegli “Salva in Foto”.</small>
+ <button class="big" style="background:var(--bg);color:var(--ink)" onclick="closeLi()">Chiudi</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== DATI =====
+ real:true  = notizia verificata alla fonte il 23/12/2026 (titolo e sintesi in italiano scritti da Claude)
+ real:false = esempio dimostrativo per mostrare come appare la sezione: NON è una notizia vera */
+const SECTIONS={
+ energia:{n:"Luce e gas",e:"⚡",g:"linear-gradient(145deg,#ff8a3d,#e8326b)"},
+ telefonia:{n:"Telefonia",e:"📡",g:"linear-gradient(145deg,#2fb6ff,#4b4ff0)"},
+ noleggio:{n:"Noleggio",e:"🚗",g:"linear-gradient(145deg,#19c39a,#0a7f9b)"},
+ estero:{n:"Dall'estero",e:"🌍",g:"linear-gradient(145deg,#8e5bff,#ff5fa2)"},
+ ai:{n:"Intelligenza artificiale",e:"🤖",g:"linear-gradient(145deg,#232a4d,#5b5bf0)"},
+ imparare:{n:"Da imparare",e:"🎓",g:"linear-gradient(145deg,#f5a623,#d94f70)"},
+ salute:{n:"Salute",e:"🫀",g:"linear-gradient(145deg,#2bb673,#0f8b8d)"},
+ idee:{n:"Idee e bandi",e:"💡",g:"linear-gradient(145deg,#ffb347,#c2410c)"},
+ leader:{n:"Negoziazione",e:"🧠",g:"linear-gradient(145deg,#6a5acd,#2b1d6e)"},
+ finanza:{n:"Finanza",e:"💶",g:"linear-gradient(145deg,#0f9d58,#0b5d3a)"},
+ allerta:{n:"Allerta impatto",e:"📈",g:"linear-gradient(145deg,#ef4444,#7f1d1d)"}
+};
+const NEWS=[
+{id:"n1",s:"energia",real:true,t:"Gas ai clienti vulnerabili: dicembre a 1,7901 €/Smc",b:"ARERA fissa il prezzo del gas per i clienti vulnerabili a 1,7901 €/Smc: +1,2% sul mese precedente e +71% su un anno fa. La luce resta a 0,4343 €/kWh, valore deciso a ottobre e valido fino a dicembre.",src:"Switcho",art:"Switcho.it",url:"https://www.switcho.it/blog/luce-gas/prezzo-gas-arera-dicembre-2026/",d:"09/12/2026",why:"È il riferimento regolato (ARERA) che i clienti confrontano con le tue offerte: utile per argomentare i prezzi."},
+{id:"n2",s:"energia",real:true,t:"Elettricità: l'Italia è la quinta più cara d'Europa",b:"Nel primo semestre 2026 i prezzi UE sono scesi (luce −1,6%, gas −3,5%). L'Italia paga la luce 31,4 € ogni 100 kWh, contro una media UE di 28,3; sul gas 11,4 € contro 11.",src:"Euronews",art:"Euronews",url:"https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most",d:"12/11/2026",why:"Dato confrontabile a livello internazionale: ottimo per posizionare il mercato italiano nei tuoi ragionamenti."},
+{id:"n3",s:"telefonia",real:true,t:"AGCOM misura le reti 5G in 45 città",b:"Parte la campagna “Misura Internet Mobile 2026”: drive test su Fastweb-Vodafone, Iliad, TIM e WINDTRE per velocità, latenza e streaming. I risultati definitivi sono attesi a febbraio 2027.",src:"Segugio.it",art:"Segugio.it",url:"https://tariffe.segugio.it/news-tariffe/5g-agcom-misura-davvero-le-reti-in-45-citta-chi-sara-il-piu-veloce-00048471.aspx",d:"20/10/2026",why:"Il verdetto AGCOM sulle reti sposterà la percezione di qualità tra i concorrenti: segna febbraio 2027."},
+{id:"n4",s:"noleggio",real:true,t:"Il noleggio vale il 30,5% delle immatricolazioni",b:"Nei primi 11 mesi del 2026 oltre 519.000 immatricolazioni a noleggio (+5,4%). Dataforce stima 546.000 a fine anno e 564.000 nel 2027. Aniasa teme che norme europee mettano a rischio deducibilità dei costi e detraibilità IVA.",src:"L'Espresso",art:"L'Espresso",url:"https://lespresso.it/c/mobilita/2026/12/18/noleggio-automobili-leasing-auto-mobilita-mercato-automobilistico-crescita-immatricolazioni-2026-2027/66540",d:"18/12/2026",why:"Crescita +3,3% attesa nel 2027, ma il rischio fiscale europeo può cambiare la convenienza per le aziende."},
+{id:"n5",s:"estero",real:true,t:"Energia: dalle bollette al “servizio che si gestisce da solo”",b:"Secondo Kaluza i fornitori più avanzati passano a tariffe prevedibili, orchestrano batterie, auto elettriche e pompe di calore per alleggerire la rete e automatizzano le scelte al posto del cliente.",src:"Kaluza",art:"Kaluza (software per fornitori di energia, UK)",url:"https://www.kaluza.com/blog/five-shifts-shaping-energy-retail-in-2026",d:"10/02/2026",why:"Tendenza già in atto all'estero e ancora poco diffusa in Italia: spunto per offerte di nuova generazione. Nota: è un'analisi di un'azienda che vende queste soluzioni."},
+{id:"n6",s:"ai",real:true,t:"OpenAI lancia GPT-6.3 Astra",b:"Dall'11 dicembre il modello è disponibile nei piani ChatGPT a pagamento, in Codex e via API. Nella stessa settimana Google ha esteso a livello globale il suo agente Gemini per le aziende.",src:"SoftwareReviews",art:"SoftwareReviews (riepilogo settimanale)",url:"https://www.softwarereviews.com/vendor-technology-notes/big-5-ai-vendor-roundup-week-of-december-7-2026",d:"07/12/2026",why:"Se usi ChatGPT a pagamento hai già accesso al modello nuovo: vale la pena provarlo su offerte e mail commerciali."},
+{id:"n7",s:"ai",real:true,t:"Anthropic limita la ricerca sulla rottura della crittografia",b:"L'8 dicembre Anthropic ha vietato l'uso dei suoi modelli per studiare come violare metodi crittografici molto diffusi. Microsoft ha cambiato un'opzione per i clienti 365 che usano Anthropic come sub-fornitore.",src:"SoftwareReviews",art:"SoftwareReviews (riepilogo settimanale)",url:"https://www.softwarereviews.com/vendor-technology-notes/big-5-ai-vendor-roundup-week-of-december-7-2026",d:"07/12/2026",why:"Mostra come i fornitori di IA stanno regolando gli usi sensibili: tema di sicurezza e conformità per la tua azienda."},
+{id:"d1",s:"imparare",real:false,t:"Esempio: usare l'IA per preparare un'offerta commerciale in 10 minuti",b:"Scheda dimostrativa della sezione “Da imparare”: qui compariranno novità e funzioni degli assistenti (Claude, ChatGPT, Gemini, Grok) con un uso pratico per il lavoro commerciale.",src:"Esempio",art:"Esempio",url:"",d:"",why:"Segnaposto: mostra dove vedrai i trucchi pratici."},
+{id:"d2",s:"salute",real:false,t:"Esempio: sonno e rendimento al lavoro",b:"Scheda dimostrativa. Le notizie reali verranno solo da PubMed, OMS, ISS e riviste scientifiche, con l'etichetta della qualità dello studio.",src:"Esempio",art:"Esempio",url:"",d:"",why:"Segnaposto per le sottosezioni sonno, alimentazione, movimento, mente, longevità.",extra:"Qualità dello studio: <b>esempio</b> (le etichette saranno: revisione sistematica · studio clinico · osservazionale · preprint)"},
+{id:"d3",s:"idee",real:false,t:"Esempio: bando per lavoratori con partita IVA",b:"Scheda dimostrativa del formato che avranno i bandi.",src:"Esempio",art:"Esempio",url:"",d:"",why:"Vedrai subito se puoi partecipare e quanto vale.",extra:"Chi può partecipare: <i>da compilare</i> · Scadenza: <i>da compilare</i> · Importo: <i>da compilare</i> · Fonte ufficiale: <i>link</i><br>⚠️ Rischio: controlla sempre requisiti e rendicontazione. Parlane col tuo commercialista prima di candidarti."},
+{id:"d4",s:"leader",real:false,t:"Esempio: la regola dell'ancoraggio in trattativa",b:"Scheda dimostrativa di “Negoziazione, leadership e psicologia delle decisioni”.",src:"Esempio",art:"Esempio",url:"",d:"",why:"Segnaposto."},
+{id:"d5",s:"finanza",real:false,t:"Esempio: cosa significa un taglio dei tassi per il tuo risparmio",b:"Scheda dimostrativa di “Finanza personale e investimenti”.",src:"Esempio",art:"Esempio",url:"",d:"",why:"Segnaposto.",extra:"Solo informazione: non è un consiglio di acquisto o vendita."},
+{id:"d6",s:"allerta",real:false,t:"Esempio: allerta impatto su una notizia mondiale",b:"Per ogni notizia importante vedrai quali titoli o ETF sono esposti e come reagirono in casi simili.",src:"Esempio",art:"Esempio",url:"",d:"",why:"Segnaposto.",extra:"Esposti (esempio): settore energia europeo · Casi simili: da compilare.<br>⚠️ Solo informazione. Mai un ordine né un consiglio di acquisto o vendita."}
+];
+/* se l'app è ospitata con la pipeline automatica, carica le notizie del giorno */
+const $=s=>document.querySelector(s);
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let st=Object.assign({saved:[],votes:{},theme:null},LS("radar")||{});
+const save=()=>LS("radar",st);
+let cur="all",items=NEWS.slice();
+const mem={};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+function theme(){const t=st.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.t=t}
+function score(n){let v=0;for(const [id,x] of Object.entries(st.votes)){const o=items.find(i=>i.id===id);if(o&&o.s===n.s)v+=x}return v}
+function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);return l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real))}
+function chips(){const c=$("#chips");c.innerHTML="";const mk=(k,l)=>{const b=document.createElement("button");b.className="chip"+(cur===k?" on":"");b.textContent=l;b.onclick=()=>{cur=k;chips();renderFeed();$("#feed").scrollTo(0,0)};c.appendChild(b)};mk("all","✦ Tutte");for(const k in SECTIONS)mk(k,SECTIONS[k].e+" "+SECTIONS[k].n)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function wa(n){const txt=`${n.t}\n(${n.art}) ${n.url||""}`;return"https://wa.me/?text="+encodeURIComponent(txt)}
+function hs(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function art(n){const h=hs(n.id),a=h%60,S=SECTIONS[n.s];
+ const bg=`<defs><linearGradient id="g${n.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect width="88" height="88" fill="url(#g${n.id})"/><circle cx="${20+a}" cy="${70-a/2}" r="30" fill="#fff" opacity=".15"/>`;
+ const W='stroke="#fff" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+ const G={
+ energia:`<path d="M48 14 28 48h16l-4 26 22-36H46z" fill="#fff" stroke="none"/>`,
+ telefonia:`<path ${W} d="M26 40a26 26 0 0 1 36 0M34 49a15 15 0 0 1 20 0"/><circle cx="44" cy="60" r="4" fill="#fff"/><path ${W} d="M44 64v12"/>`,
+ noleggio:`<path ${W} d="M16 56v-8l8-14h40l8 14v8zM16 48h56"/><circle cx="30" cy="58" r="6" fill="#fff"/><circle cx="58" cy="58" r="6" fill="#fff"/>`,
+ estero:`<circle cx="44" cy="44" r="26" ${W}/><path ${W} d="M18 44h52M44 18c-14 16-14 36 0 52M44 18c14 16 14 36 0 52"/>`,
+ ai:`<rect x="24" y="24" width="40" height="40" rx="10" ${W}/><circle cx="36" cy="40" r="4" fill="#fff"/><circle cx="52" cy="40" r="4" fill="#fff"/><path ${W} d="M36 52h16M44 12v12M20 44h4M64 44h4"/>`,
+ imparare:`<path ${W} d="M10 34 44 18l34 16-34 16zM24 42v16c12 10 28 10 40 0V42"/>`,
+ salute:`<path ${W} d="M44 70C14 50 18 24 34 24c6 0 8 3 10 7 2-4 4-7 10-7 16 0 20 26-10 46z"/><path ${W} d="M22 46h12l5-9 8 16 5-7h12"/>`,
+ idee:`<path ${W} d="M32 56c-10-8-10-26 4-31s26 3 24 18c-1 6-6 8-6 14H38z"/><path ${W} d="M38 66h12M40 74h8"/>`,
+ leader:`<circle cx="32" cy="38" r="10" ${W}/><circle cx="58" cy="38" r="10" ${W}/><path ${W} d="M16 70c2-12 24-12 32 0M44 70c4-10 24-10 28 0"/>`,
+ finanza:`<path ${W} d="M16 68 34 46l12 10 26-30M56 26h16v16"/>`,
+ allerta:`<path ${W} d="M16 64 32 40l12 12 14-26 14 14"/><path ${W} d="M44 70v0"/><circle cx="68" cy="68" r="6" fill="#fff"/>`
+ };
+ const fb=`<svg viewBox="0 0 88 88" style="background:${S.g}">${bg}${G[n.s]}</svg>`;
+ if(n.img)return `<div class="thumb"><img src="${n.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=this.dataset.fb" data-fb='${fb.replace(/'/g,"&#39;")}'></div>`;
+ return `<div class="thumb">${fb}</div>`}
+function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id];
+ return `<article class="card" style="background:${S.g}">
+ <div class="top"><span class="tag" style="visibility:hidden"></span><span class="flag ${n.real?"real":""}">${n.real?"Verificata":"Esempio · non reale"}</span></div>
+ <div class="hd">${art(n)}<div class="emoji">${S.e}</div><div class="tag" style="font-size:11px;padding:5px 9px">${S.e} ${S.n}</div></div><h2>${esc(n.t)}</h2><p class="body">${esc(n.b)}</p>
+ <div class="src">${n.url?`dal <b>${esc(n.src)}</b> · ${n.d} · <a href="${n.url}" target="_blank" rel="noopener">leggi l'originale ↗</a>`:"Scheda dimostrativa"}</div>
+ <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}
+ <div class="spacer"></div>
+ <div class="acts"><button data-a="up" data-id="${n.id}" class="${v===1?"on":""}">👍 Mi interessa</button><button data-a="down" data-id="${n.id}" class="${v===-1?"on":""}">👎 No</button></div>
+ <div class="acts"><button data-a="save" data-id="${n.id}" class="${sv?"on":""}">${sv?"🔖 Salvata":"🔖 Salva"}</button>${n.url?`<a href="${wa(n)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}<button data-a="li" data-id="${n.id}">in LinkedIn</button></div>
+ </article>`}
+function renderFeed(){const l=ordered();$("#count").textContent=l.length+" notizie · max 30 al giorno";$("#feed").innerHTML=l.length?l.map(card).join(""):`<div class="empty">Nessuna notizia in questa sezione.</div>`}
+function renderSaved(){const q=$("#q").value.toLowerCase().trim();const l=items.filter(n=>st.saved.includes(n.id)&&(!q||(n.t+n.b+n.src+SECTIONS[n.s].n).toLowerCase().includes(q)));
+ $("#savedList").innerHTML=l.length?l.map(n=>`<div class="row"><small style="color:var(--mute)">${SECTIONS[n.s].e} ${SECTIONS[n.s].n}${n.d?" · "+n.d:""}</small><h3>${esc(n.t)}</h3><p>${n.url?"dal "+esc(n.src):"Esempio"}</p><div class="acts">${n.url?`<a href="${n.url}" target="_blank" rel="noopener">Originale ↗</a><a href="${wa(n)}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button data-a="save" data-id="${n.id}">Rimuovi</button></div></div>`).join(""):`<div class="empty">${q?"Nessun risultato.":"Non hai ancora salvato nulla.<br>Tocca “Salva” su una notizia."}</div>`}
+function renderPrefs(){const tot=Object.values(st.votes).length;
+ const rows=Object.keys(SECTIONS).map(k=>{const sc=items.filter(i=>i.s===k).reduce((a,i)=>a+(st.votes[i.id]||0),0);return `<div style="font-size:13px;display:flex;justify-content:space-between"><span>${SECTIONS[k].e} ${SECTIONS[k].n}</span><b>${sc>0?"+":""}${sc}</b></div>`}).join("");
+ $("#prefs").innerHTML=`<h1>Profilo</h1>
+ <div class="set"><b>Aspetto</b>Chiaro o scuro.<br><button onclick="tg('light')">Chiaro</button> <button onclick="tg('dark')">Scuro</button> <button onclick="tg(null)">Automatico</button></div>
+ <div class="set"><b>Cosa hai insegnato al feed (${tot} voti)</b>${rows}<small style="color:var(--mute)">“Mi interessa” fa salire la sezione, “Non mi interessa” la fa scendere.</small></div>
+ <div class="set"><b>Come funziona oggi</b>Questa è la <b>versione prototipo</b>: le notizie verdi “Verificata” sono vere (lette alla fonte il 23/12/2026), quelle gialle “Esempio” mostrano solo come sarà la sezione. L'aggiornamento automatico quotidiano da feed RSS richiede la pubblicazione su un indirizzo web proprio (vedi file <code>pipeline/</code>).</div>
+ <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• La traduzione gratuita automatica è meno precisa di quella umana: controlla sempre l'originale.<br>• Su iPhone le notifiche push da app sulla Home funzionano da iOS 16.4, solo dopo aver aggiunto l'app alla Home e dato il permesso.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
+ <div class="set"><button onclick="if(confirm('Cancellare salvati e voti?')){st={saved:[],votes:{},theme:st.theme};save();renderAll()}">Azzera dati</button></div>`}
+function tg(t){st.theme=t;save();theme()}
+function renderAll(){renderFeed();renderSaved();renderPrefs()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+ if(a==="save"){const i=st.saved.indexOf(id);i<0?st.saved.push(id):st.saved.splice(i,1);toast(i<0?"Salvata nell'archivio":"Rimossa")}
+ if(a==="up"||a==="down"){const v=a==="up"?1:-1;if(st.votes[id]===v){delete st.votes[id]}else{st.votes[id]=v;toast(v===1?"Ne vedrai di più così":"Ne vedrai meno così")}}
+ if(a==="li"){openLi(items.find(n=>n.id===id));return}
+ save();const y=$("#feed").scrollTop;renderFeed();renderSaved();renderPrefs();$("#feed").scrollTop=y});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none"});
+$("#q").oninput=renderSaved;
+/* LinkedIn */
+function openLi(n){const txt=`${n.t}\n\n${n.b}\n\nPerché conta per chi lavora nel nostro settore: ${n.why}\n\nFonte: ${n.art}${n.url?" – "+n.url:""}\n\nE voi cosa ne pensate?`;$("#liText").value=txt;
+ const c=$("#liImg"),x=c.getContext("2d");const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#5b5bf0");g.addColorStop(1,"#ff5fa2");x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.fillStyle="#fff";x.font="800 70px -apple-system,Helvetica,Arial,sans-serif";const words=n.t.split(" ");let line="",y=300;for(const w of words){const t=line+w+" ";if(x.measureText(t).width>900){x.fillText(line,90,y);y+=88;line=w+" "}else line=t}x.fillText(line,90,y);
+ x.font="600 38px -apple-system,Helvetica,Arial,sans-serif";x.globalAlpha=.9;x.fillText("Fonte: "+n.art,90,960);x.globalAlpha=1;
+ $("#li").classList.add("on")}
+function closeLi(){$("#li").classList.remove("on")}
+$("#liCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#liText").value);toast("Testo copiato")}catch(e){$("#liText").select();toast("Tieni premuto e scegli Copia")}};
+$("#liImgCopy").onclick=()=>$("#liImg").toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);toast("Immagine copiata")}catch(e){toast("Tieni premuta l'immagine → Salva in Foto")}});
+/* notizie del giorno, se la pipeline è attiva */
+fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){items=j.concat(NEWS.filter(n=>n.real));renderAll()}}).catch(()=>{});
+theme();chips();renderAll();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
