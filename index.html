@@ -388,9 +388,8 @@ $("#liImgCopy").onclick=()=>$("#liImg").toBlob(async b=>{try{await navigator.cli
 /* notizie del giorno, se la pipeline è attiva */
 fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){const have=new Set(j.map(n=>n.s));items=j.concat(NEWS.filter(n=>n.real&&!j.some(x=>x.id===n.id)),NEWS.filter(n=>!n.real&&!have.has(n.s)&&!NEWS.some(m=>m.real&&m.s===n.s)));renderAll()}}).catch(()=>{});
 
-(function(){const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
- function fit(){const hh=sa?Math.max(window.innerHeight,screen.height):window.innerHeight;document.documentElement.style.setProperty("--vh",hh+"px")}
- fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(fit,60)));setTimeout(fit,400)})();
+(function(){function fit(){const v=window.visualViewport?window.visualViewport.height:0;const hh=Math.round(v>0?Math.min(window.innerHeight,v)||v:window.innerHeight);document.documentElement.style.setProperty("--vh",hh+"px")}
+ fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(fit,60)));if(window.visualViewport)window.visualViewport.addEventListener("resize",fit);setTimeout(fit,400)})();
 theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
