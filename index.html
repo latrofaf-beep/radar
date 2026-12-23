@@ -163,12 +163,31 @@ nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width
 .rail b{font-size:16px}.rail small{display:none}
 .rail .on{background:#fff;color:#111}.rail .on svg{stroke:#111}.rail .on{color:#111}
 #prog{height:3px;margin:4px 18px 8px;border-radius:3px;background:var(--line);overflow:hidden}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b5bf0,#ff5fa2);border-radius:3px;transition:width .35s ease}
+
+/* ===== HEADER PREMIUM ===== */
+header{padding:calc(env(safe-area-inset-top) + 12px) 0 4px}
+.brand{align-items:flex-end;padding:0 20px 12px}
+.brand b{font-size:30px!important;letter-spacing:-1.2px;line-height:1}
+.date{margin-top:5px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.brand small{font-size:12px;font-weight:700;color:var(--ink);background:var(--card);box-shadow:0 0 0 1px var(--line);padding:7px 12px;border-radius:99px;letter-spacing:.3px}
+.chips{gap:9px;padding:2px 20px 8px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
+.chip{scroll-snap-align:center;height:46px;padding:5px 15px 5px 5px!important;border-radius:99px;gap:9px;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card)!important;box-shadow:0 0 0 1px var(--line),0 6px 16px -10px rgba(20,22,50,.35);transition:transform .2s ease,box-shadow .25s,background .25s}
+.chip:active{transform:scale(.95)}
+.ci{width:36px;height:36px;border-radius:50%;background:var(--cg);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.ci svg{width:21px;height:21px}
+.ci svg *{stroke-width:5}
+.cn{font-size:11px;font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--mute)}
+.chip.on{background:var(--cg)!important;color:#fff;box-shadow:0 12px 26px -12px rgba(30,30,80,.7),inset 0 0 0 1px rgba(255,255,255,.3)}
+.chip.on .ci{background:rgba(255,255,255,.22)}
+.chip.on .cn{background:rgba(255,255,255,.26);color:#fff}
+.chip i{display:none}
+#prog{margin:2px 20px 8px}
 </style>
 </head>
 <body>
 <div id="app">
  <header>
-  <div class="brand"><b>Radar<i>.</i></b><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -239,12 +258,22 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 function theme(){const t=st.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.t=t}
 function score(n){let v=0;for(const [id,x] of Object.entries(st.votes)){const o=items.find(i=>i.id===id);if(o&&o.s===n.s)v+=x}return v}
 function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);return l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real))}
-function chips(){const c=$("#chips");c.innerHTML="";const mk=(k,l,d)=>{const b=document.createElement("button");b.className="chip"+(cur===k?" on":"");b.innerHTML=(d?`<i style="--d:${d}"></i>`:"")+l;b.onclick=()=>{cur=k;chips();renderFeed();$("#feed").scrollTo(0,0)};c.appendChild(b)};mk("all","Tutte");for(const k in SECTIONS)mk(k,SECTIONS[k].n,SECTIONS[k].c)}
+const SHORT={ai:"IA"};
+const PAL={"energia":["#ff8a1f","#ff3d68"],"telefonia":["#2f80ff","#8a5cff"],"noleggio":["#16d3a1","#0a8fb3"],"ai":["#6a6bff","#c06cff"],"imparare":["#ffb347","#ff5f8f"],"salute":["#3ddc97","#16a6b6"],"idee":["#ffc247","#ff7a3d"],"leader":["#8b6bff","#4b2bd0"],"finanza":["#27d17f","#0c9d6a"],"allerta":["#ff4d5a","#b3122b"]};
+function chips(){const c=$("#chips");const keep=c.scrollLeft;c.innerHTML="";
+ const cnt=k=>k==="all"?items.length:items.filter(i=>i.s===k).length;
+ const mk=(k,l,svg,g)=>{const b=document.createElement("button");b.className="chip"+(cur===k?" on":"");b.style.setProperty("--cg",g);
+  b.innerHTML=`<span class="ci"><svg viewBox="0 0 88 88" ${W.replace('fill="none"','fill="none"')}>${svg}</svg></span><span class="cl">${l}</span><span class="cn">${cnt(k)}</span>`;
+  b.onclick=()=>{cur=k;chips();renderFeed();$("#feed").scrollTo(0,0);const on=$("#chips .on");on&&on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})};c.appendChild(b)};
+ mk("all","Tutte",'<path d="M44 14l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#fff" stroke="none"/>',"linear-gradient(135deg,#5b5bf0,#ff5fa2)");
+ for(const k in SECTIONS){const p=PAL[k];mk(k,SHORT[k]||SECTIONS[k].n,G[k]||"",`linear-gradient(135deg,${p[0]},${p[1]})`)}
+ c.scrollLeft=keep}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function wa(n){const txt=`${n.t}\n(${n.art}) ${n.url||""}`;return"https://wa.me/?text="+encodeURIComponent(txt)}
 function hs(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
-function art(n){const P={"energia": ["#ff8a1f", "#ff3d68", "#2a1250"], "telefonia": ["#2f80ff", "#8a5cff", "#0a1747"], "noleggio": ["#16d3a1", "#0a8fb3", "#052a33"], "ai": ["#6a6bff", "#c06cff", "#10103a"], "imparare": ["#ffb347", "#ff5f8f", "#34172a"], "salute": ["#3ddc97", "#16a6b6", "#052d26"], "idee": ["#ffc247", "#ff7a3d", "#35190a"], "leader": ["#8b6bff", "#4b2bd0", "#140a38"], "finanza": ["#27d17f", "#0c9d6a", "#04271c"], "allerta": ["#ff4d5a", "#b3122b", "#2a060c"]};const [a,b,c]=P[n.s]||P.ai;const W='stroke="#fff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
- const G={
+/*GLY*/
+const W='stroke="#fff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const G={
  energia:`<path d="M48 14 28 48h16l-4 26 22-36H46z" fill="#fff" stroke="none"/>`,
  telefonia:`<path ${W} d="M26 40a26 26 0 0 1 36 0M34 49a15 15 0 0 1 20 0"/><circle cx="44" cy="60" r="4" fill="#fff"/><path ${W} d="M44 64v12"/>`,
  noleggio:`<path ${W} d="M16 56v-8l8-14h40l8 14v8zM16 48h56"/><circle cx="30" cy="58" r="6" fill="#fff"/><circle cx="58" cy="58" r="6" fill="#fff"/>`,
@@ -257,6 +286,7 @@ function art(n){const P={"energia": ["#ff8a1f", "#ff3d68", "#2a1250"], "telefoni
  finanza:`<path ${W} d="M16 68 34 46l12 10 26-30M56 26h16v16"/>`,
  allerta:`<path ${W} d="M16 64 32 40l12 12 14-26 14 14"/><path ${W} d="M44 70v0"/><circle cx="68" cy="68" r="6" fill="#fff"/>`
  };
+function art(n){const P={"energia": ["#ff8a1f", "#ff3d68", "#2a1250"], "telefonia": ["#2f80ff", "#8a5cff", "#0a1747"], "noleggio": ["#16d3a1", "#0a8fb3", "#052a33"], "ai": ["#6a6bff", "#c06cff", "#10103a"], "imparare": ["#ffb347", "#ff5f8f", "#34172a"], "salute": ["#3ddc97", "#16a6b6", "#052d26"], "idee": ["#ffc247", "#ff7a3d", "#35190a"], "leader": ["#8b6bff", "#4b2bd0", "#140a38"], "finanza": ["#27d17f", "#0c9d6a", "#04271c"], "allerta": ["#ff4d5a", "#b3122b", "#2a060c"]};const [a,b,c]=P[n.s]||P.ai;
  const glyph=`<svg class="gl" viewBox="0 0 88 88">${G[n.s]||""}</svg>`;
  return `<div class="mesh" style="--c1:${a};--c2:${b};--c3:${c}"><i class="b1"></i><i class="b2"></i>${glyph}${n.img?`<img src="${n.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`}
 function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id],K=KEY[n.id],g=n.g||GEO[n.id];
@@ -292,7 +322,7 @@ function renderPrefs(){const tot=Object.values(st.votes).length;
  <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• La traduzione gratuita automatica è meno precisa di quella umana: controlla sempre l'originale.<br>• Su iPhone le notifiche push da app sulla Home funzionano da iOS 16.4, solo dopo aver aggiunto l'app alla Home e dato il permesso.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
  <div class="set"><button onclick="if(confirm('Cancellare salvati e voti?')){st={saved:[],votes:{},theme:st.theme};save();renderAll()}">Azzera dati</button></div>`}
 function tg(t){st.theme=t;save();theme()}
-function renderAll(){renderFeed();renderSaved();renderPrefs()}
+function renderAll(){chips();renderFeed();renderSaved();renderPrefs()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
  if(a==="save"){const i=st.saved.indexOf(id);i<0?st.saved.push(id):st.saved.splice(i,1);toast(i<0?"Salvata nell'archivio":"Rimossa")}
  if(a==="up"||a==="down"){const v=a==="up"?1:-1;if(st.votes[id]===v){delete st.votes[id]}else{st.votes[id]=v;toast(v===1?"Ne vedrai di più così":"Ne vedrai meno così")}}
@@ -312,7 +342,7 @@ $("#liCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#liTex
 $("#liImgCopy").onclick=()=>$("#liImg").toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);toast("Immagine copiata")}catch(e){toast("Tieni premuta l'immagine → Salva in Foto")}});
 /* notizie del giorno, se la pipeline è attiva */
 fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){const have=new Set(j.map(n=>n.s));items=j.concat(NEWS.filter(n=>n.real&&!j.some(x=>x.id===n.id)),NEWS.filter(n=>!n.real&&!have.has(n.s)&&!NEWS.some(m=>m.real&&m.s===n.s)));renderAll()}}).catch(()=>{});
-theme();chips();renderAll();
+theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
