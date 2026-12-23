@@ -213,6 +213,11 @@ body{background:radial-gradient(75% 38% at 12% 0%,rgba(110,90,255,.38),transpare
 /* ===== BARRA IN BASSO: mai tagliata dagli angoli ===== */
 nav{margin:6px 14px calc(max(env(safe-area-inset-bottom),22px) + 8px)!important}
 .sa nav{margin-bottom:calc(max(env(safe-area-inset-bottom),30px) + 6px)!important}
+
+/* ===== MODALITÀ APP: la finestra dell'iPhone finisce a innerHeight ===== */
+.sa body{background:radial-gradient(75% 38% at 12% 0%,rgba(110,90,255,.38),transparent 70%),radial-gradient(60% 36% at 100% 8%,rgba(255,95,162,.28),transparent 70%),#06070e}
+.sa nav{margin-bottom:12px!important}
+.sa #app{height:var(--vh)}
 </style>
 </head>
 <body>
@@ -394,7 +399,7 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
 
 (function(){const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none";document.body.appendChild(pr);
  const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
- window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;let hh=ih;if(sa||ih+st>=screen.height-3)hh=Math.max(ih,Math.min(screen.height,ih+st));window.__dbg={ih:ih,st:st,sh:screen.height,hh:hh};document.documentElement.style.setProperty("--vh",hh+"px")};
+ window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--vh",ih+"px")};
  __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);if(sa)document.documentElement.classList.add("sa")})();
 $('#date').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
