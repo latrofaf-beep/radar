@@ -218,6 +218,11 @@ nav{margin:6px 14px calc(max(env(safe-area-inset-bottom),22px) + 8px)!important}
 .sa body{background:radial-gradient(75% 38% at 12% 0%,rgba(110,90,255,.38),transparent 70%),radial-gradient(60% 36% at 100% 8%,rgba(255,95,162,.28),transparent 70%),#06070e}
 .sa nav{margin-bottom:12px!important}
 .sa #app{height:var(--vh)}
+
+/* ===== PROVA: usa anche la striscia in basso (modalità app) ===== */
+html.xf,html.xf body{height:calc(var(--vh) + var(--st,59px))!important;overflow:visible!important;overscroll-behavior:none}
+html.xf #app{position:absolute!important;top:0;left:0;right:0;height:calc(var(--vh) + var(--st,59px))!important}
+html.xf nav{margin-bottom:calc(max(env(safe-area-inset-bottom),20px) + 6px)!important}
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ function renderPrefs(){const tot=Object.values(st.votes).length;
  const rows=Object.keys(SECTIONS).map(k=>{const sc=items.filter(i=>i.s===k).reduce((a,i)=>a+(st.votes[i.id]||0),0);return `<div style="font-size:13px;display:flex;justify-content:space-between"><span>${SECTIONS[k].e} ${SECTIONS[k].n}</span><b>${sc>0?"+":""}${sc}</b></div>`}).join("");
  $("#prefs").innerHTML=`<h1>Profilo</h1>
  <div class="set"><b>Aspetto</b>Chiaro o scuro.<br><button onclick="tg('light')">Chiaro</button> <button onclick="tg('dark')">Scuro</button> <button onclick="tg(null)">Automatico</button></div>
+ <div class="set"><b>Schermo intero (prova)</b>Solo per l'app dalla Home: prova a usare anche la striscia scura in basso.<br><button onclick="st.full=!st.full;save();__fit();renderPrefs()">${st.full?"Disattiva la prova":"Attiva la prova"}</button></div>
  <div class="set"><b>Cosa hai insegnato al feed (${tot} voti)</b>${rows}<small style="color:var(--mute)">“Mi interessa” fa salire la sezione, “Non mi interessa” la fa scendere.</small></div>
  <div class="set"><b>Come funziona oggi</b>Questa è la <b>versione prototipo</b>: le notizie verdi “Notizia vera” sono vere (lette alla fonte il 23/12/2026), quelle gialle “Esempio” mostrano solo come sarà la sezione. L'aggiornamento automatico quotidiano da feed RSS richiede la pubblicazione su un indirizzo web proprio (vedi file <code>pipeline/</code>).</div>
  <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• La traduzione gratuita automatica è meno precisa di quella umana: controlla sempre l'originale.<br>• Su iPhone le notifiche push da app sulla Home funzionano da iOS 16.4, solo dopo aver aggiunto l'app alla Home e dato il permesso.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
@@ -399,8 +405,8 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
 
 (function(){const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none";document.body.appendChild(pr);
  const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
- window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--vh",ih+"px")};
- __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);if(sa)document.documentElement.classList.add("sa")})();
+ window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");document.documentElement.classList.toggle("xf",!!(sa&&st>0&&(LS("radar")||{}).full));document.documentElement.style.setProperty("--vh",ih+"px")};
+ __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);if(sa)document.documentElement.classList.add("sa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
 $('#date').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
