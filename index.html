@@ -231,10 +231,26 @@ nav{margin:6px 14px calc(max(env(safe-area-inset-bottom),22px) + 8px)!important}
 html.xf,html.xf body{height:calc(var(--vh) + var(--ext,0px))!important;overflow:visible!important;overscroll-behavior:none}
 html.xf #app{position:absolute!important;top:0;left:0;right:0;height:calc(var(--vh) + var(--ext,0px))!important}
 html.xf nav{margin-bottom:12px!important}
+
+/* nav: tre pulsanti tondi nella colonna a destra, niente barra sul bordo basso */
+#app{--rh:350px;--rb:20px}
+@media(max-height:760px){#app{--rh:287px;--rb:14px}}
+@media(max-height:660px){#app{--rh:258px;--rb:14px}}
+html body #app nav{position:fixed;right:10px;left:auto;bottom:calc(var(--ext,0px) + var(--rb) + var(--rh) + 14px)!important;margin:0!important;padding:0;width:auto;flex-direction:column;gap:10px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:6}
+html body #app[data-v="saved"] nav,html body #app[data-v="prefs"] nav{bottom:calc(var(--ext,0px) + 20px)!important}
+#app nav button{flex:none;width:50px;height:50px;border-radius:50%;padding:0;font-size:0;gap:0;justify-content:center;color:#fff;background:rgba(20,22,40,.5);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -8px rgba(0,0,0,.5)}
+#app nav button.on,[data-t=dark] nav button.on{background:#fff;color:#111}
+#app nav button svg{width:22px;height:22px}
+@media(max-height:760px){#app nav button{width:42px;height:42px}#app nav{gap:7px}#app nav button svg{width:19px}}
+@media(max-height:660px){#app nav button{width:38px;height:38px}}
+@media(max-height:760px){#app .card .top{right:64px}}
+#app .rail{bottom:calc(var(--ext,0px) + var(--rb))}
+#app .card .txt{padding-bottom:calc(var(--ext,0px) + 20px)}
+#app .page{padding-right:70px;padding-bottom:calc(var(--ext,0px) + 80px)}
 </style>
 </head>
 <body>
-<div id="app">
+<div id="app" data-v="feed">
  <header>
   <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
@@ -247,7 +263,7 @@ html.xf nav{margin-bottom:12px!important}
  </main>
  <nav>
   <button data-v="feed" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Per te</button>
-  <button data-v="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Archivio</button>
+  <button data-v="saved"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/></svg>Archivio</button>
   <button data-v="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>Profilo</button>
  </nav>
 </div>
@@ -395,7 +411,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  if(a==="up"||a==="down"){const v=a==="up"?1:-1;if(st.votes[id]===v){delete st.votes[id]}else{st.votes[id]=v;toast(v===1?"Ne vedrai di più così":"Ne vedrai meno così")}}
  if(a==="li"){openLi(items.find(n=>n.id===id));return}
  save();const y=$("#feed").scrollTop;renderFeed();renderSaved();renderPrefs();$("#feed").scrollTop=y});
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none"});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#app").dataset.v=b.dataset.v;$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none"});
 $("#q").oninput=renderSaved;
 $("#feed").addEventListener("click",e=>{const t=e.target.closest(".txt");if(t&&!e.target.closest("a,button"))t.classList.toggle("open")});
 /* LinkedIn */
