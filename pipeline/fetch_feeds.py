@@ -11,6 +11,8 @@ MAX_TOTAL = 30
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"radar-feed"}), timeout=20).read()
 def tr(t):
+    # Traduzione gratuita: API MyMemory, senza chiave, circa 5000 caratteri al giorno per IP.
+    # Se il limite è finito o c'è un errore, resta il testo originale (e l'app non scrive "tradotto").
     t = t[:450]
     try:
         u = "https://api.mymemory.translated.net/get?langpair=en|it&q=" + urllib.parse.quote(t)
@@ -35,7 +37,7 @@ for sec, feeds in FEEDS.items():
             title, link = clean(it.findtext("title")), it.findtext("link") or ""
             desc = clean(it.findtext("description"))[:400]
             out.append({"id":hashlib.md5(link.encode()).hexdigest()[:8],"s":sec,"real":True,"t":(tr(title) if lang=='en' else title),"b":(tr(desc) if lang=="en" else desc) or "Apri l'originale per il testo.",
-              "img":thumb(it),"g":"I" if lang=="it" else "M","src":name,"art":name,"url":link,"d":datetime.date.today().strftime("%d/%m/%Y"),
+              "img":thumb(it),"g":"I" if lang=="it" else "M","tr":lang=="en","src":name,"art":name,"url":link,"d":datetime.date.today().strftime("%d/%m/%Y"),
               "why":"Notizia dalla fonte che segui in questa sezione (la riga personalizzata richiede un passaggio IA, vedi README)."})
 try: old = json.load(open("feed.json"))
 except Exception: old = []
