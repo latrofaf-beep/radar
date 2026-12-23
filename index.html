@@ -236,23 +236,33 @@ html.xf nav{margin-bottom:12px!important}
 #app{--rh:350px;--rb:20px}
 @media(max-height:760px){#app{--rh:287px;--rb:14px}}
 @media(max-height:660px){#app{--rh:258px;--rb:14px}}
-html body #app nav{position:fixed;right:20px;left:auto;bottom:calc(var(--ext,0px) + var(--rb) + var(--rh) + 10px)!important;margin:0!important;padding:0;width:auto;flex-direction:column;gap:10px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:6}
-html body #app[data-v="saved"] nav,html body #app[data-v="prefs"] nav{bottom:calc(var(--ext,0px) + var(--rb))!important}
+html body #app nav{position:fixed;right:20px;left:auto;bottom:calc(var(--cx,0px) + var(--rb) + var(--rh) + 10px)!important;margin:0!important;padding:0;width:auto;flex-direction:column;gap:10px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:6}
+html body #app[data-v="saved"] nav,html body #app[data-v="prefs"] nav{bottom:calc(var(--cx,0px) + var(--rb))!important}
 #app nav button{flex:none;width:50px;height:50px;border-radius:50%;padding:0;font-size:0;gap:0;justify-content:center;color:#fff;background:rgba(20,22,40,.5);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -8px rgba(0,0,0,.5)}
 #app nav button.on,[data-t=dark] nav button.on{background:#fff;color:#111}
 #app nav button svg{width:22px;height:22px}
 @media(max-height:760px){html body #app nav{right:18px}#app nav button{width:42px;height:42px}#app nav{gap:7px}#app nav button svg{width:19px}}
 @media(max-height:660px){#app nav button{width:38px;height:38px}}
 @media(max-height:760px){#app .card .top{right:64px}}
-#app .rail{bottom:calc(var(--ext,0px) + var(--rb))}
-#app .card .txt{padding-bottom:calc(var(--ext,0px) + 20px)}
-#app .page{padding-right:70px;padding-bottom:calc(var(--ext,0px) + 80px)}
+#app .rail{bottom:calc(var(--cx,0px) + var(--rb))}
+#app .card .txt{padding-bottom:calc(var(--cx,0px) + 20px)}
+#app .page{padding-right:70px;padding-bottom:calc(var(--cx,0px) + 80px)}
+
+/* v38: schermo intero vero, card a filo dei bordi, intestazione in sovraimpressione */
+header{position:absolute!important;top:0;left:0;right:0;z-index:8;padding-top:calc(env(safe-area-inset-top) + 8px)!important;background:linear-gradient(180deg,rgba(6,7,14,.82),rgba(6,7,14,.5) 65%,rgba(6,7,14,0))}
+#app[data-v="saved"] header,#app[data-v="prefs"] header{background:var(--bg)}
+main{position:absolute!important;inset:0;flex:none}
+#feed{padding:0!important}
+.card{margin:0!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+#app .card .top{top:calc(var(--hh,150px) + 4px)}
+#app .page{padding-top:calc(var(--hh,90px) + 10px)}
+#app[data-v="feed"] header .brand b,#app[data-v="feed"] header .date,#app[data-v="feed"] #ver{color:#fff}
 </style>
 </head>
 <body>
 <div id="app" data-v="feed">
  <header>
-  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v37</div></div><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v38</div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -411,7 +421,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  if(a==="up"||a==="down"){const v=a==="up"?1:-1;if(st.votes[id]===v){delete st.votes[id]}else{st.votes[id]=v;toast(v===1?"Ne vedrai di più così":"Ne vedrai meno così")}}
  if(a==="li"){openLi(items.find(n=>n.id===id));return}
  save();const y=$("#feed").scrollTop;renderFeed();renderSaved();renderPrefs();$("#feed").scrollTop=y});
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#app").dataset.v=b.dataset.v;$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none"});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#app").dataset.v=b.dataset.v;$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none";__fit()});
 $("#q").oninput=renderSaved;
 $("#feed").addEventListener("click",e=>{const t=e.target.closest(".txt");if(t&&!e.target.closest("a,button"))t.classList.toggle("open")});
 /* LinkedIn */
@@ -428,10 +438,10 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
 
 (function(){const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none";document.body.appendChild(pr);
  const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
- window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=35;document.documentElement.style.setProperty("--ext",ex+"px");document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
+ window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=59;document.documentElement.style.setProperty("--ext",ex+"px");document.documentElement.style.setProperty("--cx",(sa?35:0)+"px");{const hd=document.querySelector("header");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
  __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);if(sa)document.documentElement.classList.add("sa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
 $('#date').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v37").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v38").catch(()=>{});
 </script>
 </body>
 </html>
