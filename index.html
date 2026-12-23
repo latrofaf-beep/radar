@@ -182,6 +182,8 @@ header{padding:calc(env(safe-area-inset-top) + 12px) 0 4px}
 .chip.on .cn{background:rgba(255,255,255,.26);color:#fff}
 .chip i{display:none}
 #prog{margin:2px 20px 8px}
+
+.mesh .scene{position:absolute;left:0;top:0;width:100%;height:62%;filter:drop-shadow(0 8px 24px rgba(0,0,0,.18))}
 </style>
 </head>
 <body>
@@ -286,9 +288,27 @@ const G={
  finanza:`<path ${W} d="M16 68 34 46l12 10 26-30M56 26h16v16"/>`,
  allerta:`<path ${W} d="M16 64 32 40l12 12 14-26 14 14"/><path ${W} d="M44 70v0"/><circle cx="68" cy="68" r="6" fill="#fff"/>`
  };
+
+function scene(n){const h=hs(n.id),o=h%36-18,S='stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round"';let g="";
+ const L=(d,w,op)=>`<path ${S} stroke-width="${w}" opacity="${op}" d="${d}"/>`,F=(d,op)=>`<path fill="#fff" opacity="${op}" d="${d}"/>`,C=(x,y,rr,op,f)=>`<circle cx="${x}" cy="${y}" r="${rr}" ${f?`fill="#fff"`:`stroke="#fff" fill="none" stroke-width="2"`} opacity="${op}"/>`;
+ switch(n.s){
+ case"energia":g=C(285,150,64,.2,1)+C(285,150,96,.1,1)+F("M0 330 Q90 270 190 310 T400 290 V400 H0z",.1)+F("M0 372 Q120 320 230 350 T400 340 V400 H0z",.14)+
+  [70,200,330].map((x,i)=>L(`M${x} 120 L${x-22} 340 M${x} 120 L${x+22} 340 M${x-17} 270 H${x+17} M${x-9} 190 H${x+9} M${x-30} 150 H${x+30}`,3,.7)).join("")+L("M100 150 Q135 185 170 150 M230 150 Q265 185 300 150 M100 190 Q135 225 170 190 M230 190 Q265 225 300 190",2,.5);break;
+ case"telefonia":g=L("M200 90 V340 M200 90 L168 340 M200 90 L232 340 M180 250 H220 M186 190 H214",4,.85)+C(200,90,7,.95,1)+[40,78,116].map((r,i)=>L(`M${200-r*.72} ${90-r*.72} A${r} ${r} 0 0 0 ${200-r*.72} ${90+r*.72} M${200+r*.72} ${90-r*.72} A${r} ${r} 0 0 1 ${200+r*.72} ${90+r*.72}`,3,.7-i*.15)).join("")+F("M0 345 H60 V300 H100 V345 H150 V320 H190 V345 H250 V290 H300 V345 H345 V315 H400 V400 H0z",.12);break;
+ case"noleggio":g=F("M185 110 L215 110 L400 400 H0z",.1)+L("M185 110 L10 400 M215 110 L390 400",3,.6)+[0,1,2,3].map(i=>L(`M200 ${150+i*55} V${175+i*55}`,4+i,.7)).join("")+`<g opacity=".95" transform="translate(${o} 0)">${L("M140 320 L160 275 H240 L262 320",5,.95)}<rect x="125" y="318" width="150" height="42" rx="14" fill="#fff" opacity=".9"/>${C(165,362,16,.95,1).replace('fill="#fff"','fill="#222"')}${C(235,362,16,.95,1).replace('fill="#fff"','fill="#222"')}</g>`;break;
+ case"ai":{const X=[70,200,330],Y=[[110,190,270,350],[80,150,230,310,380],[130,220,310]];const P=X.map((x,i)=>Y[i].map((y,k)=>[x+((h>>(i*3+k))%12)-6,y]));let ln="";for(let i=0;i<2;i++)for(const a of P[i])for(const b of P[i+1])ln+=`M${a[0]} ${a[1]} L${b[0]} ${b[1]} `;g=L(ln,1.3,.35)+P.flat().map(p=>C(p[0],p[1],7,.95,1)+C(p[0],p[1],14,.3)).join("");break}
+ case"imparare":g=F("M200 150 Q130 120 50 140 V320 Q130 300 200 330z",.22)+F("M200 150 Q270 120 350 140 V320 Q270 300 200 330z",.32)+L("M200 150 V330 M80 175 Q130 165 175 185 M80 210 Q130 200 175 220 M225 185 Q270 165 320 175 M225 220 Q270 200 320 210",3,.7)+[[110,95],[290,85],[200,60]].map(p=>L(`M${p[0]} ${p[1]-14} V${p[1]+14} M${p[0]-14} ${p[1]} H${p[0]+14}`,3,.8)).join("");break;
+ case"salute":g=C(200,200,150,.08,1)+C(200,200,105,.1)+C(200,200,60,.14,1)+L("M20 210 H110 L140 150 L175 280 L210 110 L245 250 L268 210 H380",6,.95)+C(210,110,8,1,1);break;
+ case"idee":g=C(200,170,78,.2,1)+L("M160 235 Q125 190 160 140 Q200 95 240 140 Q275 190 240 235 Z",5,.95)+L("M170 262 H230 M178 285 H222",5,.8)+Array.from({length:9},(_,i)=>{const a=-Math.PI+i*Math.PI/8,x=200+Math.cos(a)*118,y=170+Math.sin(a)*118,x2=200+Math.cos(a)*148,y2=170+Math.sin(a)*148;return L(`M${x} ${y} L${x2} ${y2}`,4,.7)}).join("");break;
+ case"leader":g=C(155,190,100,.2,1)+C(245,190,100,.2,1)+C(155,190,100,.8)+C(245,190,100,.8)+C(200,190,7,1,1)+L("M70 340 H330 M120 340 V300 M280 340 V300",4,.5);break;
+ case"finanza":{let b="";for(let i=0;i<8;i++){const x=45+i*45,t=250-i*17+((h>>i)%40)-20,hh=30+((h>>(i+2))%40);b+=L(`M${x} ${t-25} V${t+hh+25}`,2,.7)+`<rect x="${x-11}" y="${t}" width="22" height="${hh}" rx="4" fill="#fff" opacity="${i%3?0.85:0.35}"/>`}g=b+L("M30 300 L100 270 L170 235 L240 190 L310 140 L370 95",3,.6)+C(370,95,8,1,1);break}
+ case"allerta":g=[40,85,130,175].map((r,i)=>C(200,210,r,.5-i*.08)).join("")+F("M200 210 L200 35 A175 175 0 0 1 340 105Z",.22)+L("M200 210 L340 105",3,.9)+C(200,210,6,1,1)+[[130,150],[280,250],[250,120]].map(p=>C(p[0],p[1],6,1,1)+C(p[0],p[1],14,.35)).join("");break;
+ default:g=C(200,200,100,.2,1)}
+ return `<svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>`}
+
 function art(n){const P={"energia": ["#ff8a1f", "#ff3d68", "#2a1250"], "telefonia": ["#2f80ff", "#8a5cff", "#0a1747"], "noleggio": ["#16d3a1", "#0a8fb3", "#052a33"], "ai": ["#6a6bff", "#c06cff", "#10103a"], "imparare": ["#ffb347", "#ff5f8f", "#34172a"], "salute": ["#3ddc97", "#16a6b6", "#052d26"], "idee": ["#ffc247", "#ff7a3d", "#35190a"], "leader": ["#8b6bff", "#4b2bd0", "#140a38"], "finanza": ["#27d17f", "#0c9d6a", "#04271c"], "allerta": ["#ff4d5a", "#b3122b", "#2a060c"]};const [a,b,c]=P[n.s]||P.ai;
  const glyph=`<svg class="gl" viewBox="0 0 88 88">${G[n.s]||""}</svg>`;
- return `<div class="mesh" style="--c1:${a};--c2:${b};--c3:${c}"><i class="b1"></i><i class="b2"></i>${glyph}${n.img?`<img src="${n.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`}
+ return `<div class="mesh" style="--c1:${a};--c2:${b};--c3:${c}"><i class="b1"></i><i class="b2"></i>${scene(n)}${n.img?`<img src="${n.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`}
 function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id],K=KEY[n.id],g=n.g||GEO[n.id];
  const I={up:'<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.4 2.6 3.2L13 9h5.4a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7"/></svg>',down:'<svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.4 2.6 3.2L13 9h5.4a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7"/></svg>',save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.8z"/></svg>',out:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>'};
  return `<article class="card" style="--a:${S.c}">
@@ -304,7 +324,7 @@ function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.i
  </div>
  <div class="txt">${K?`<div class="stat"><b>${K[0]}</b><span>${K[1]}</span></div>`:""}
  <h2>${esc(n.t)}</h2><p class="body">${esc(n.b)}</p>
- <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}</div>
+ <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.cr?`<span>·</span><span>Foto: ${esc(n.cr)}</span>`:""}${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}</div>
  <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}</div>
  </article>`}
 let io;function reveal(){const f=$("#feed");if(io)io.disconnect();const cs=[...f.querySelectorAll(".card")];if(!cs.length)return;cs[0].classList.add("in");
