@@ -294,12 +294,19 @@ html.sa header{padding-top:calc(env(safe-area-inset-top) + 42px)!important}
 .card .txt{overflow:visible!important;max-height:none!important}
 .card .txt.open{overflow-y:auto!important;max-height:78%!important}
 html.sa .card,html.sa .card *{-webkit-touch-callout:none}
+
+/* v48: bollini in una riga, allineati a sinistra */
+#app .card .top{justify-content:flex-start!important;gap:6px;right:16px!important}
+@media(max-width:400px){#app .card .pill{font-size:10px;padding:6px 9px;letter-spacing:.5px}}
+
+/* v48: testi sempre visibili mentre scorri (niente comparsa ritardata) */
+.card .txt>*{opacity:1!important;transform:none!important;transition:none!important}
 </style>
 </head>
 <body>
 <div id="app" data-v="feed"><div id="bfade"></div>
  <header>
-  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v47</div></div><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v48</div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -439,7 +446,7 @@ function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.i
  <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.cr?`<span>·</span><span>Foto: ${esc(n.cr)}</span>`:""}${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}</div>
  <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}</div>
  </article>`}
-let io;function reveal(){const f=$("#feed");if(io)io.disconnect();const cs=[...f.querySelectorAll(".card")];if(!cs.length)return;cs[0].classList.add("in");
+let io;function reveal(){const f=$("#feed");if(io)io.disconnect();const cs=[...f.querySelectorAll(".card")];if(!cs.length)return;cs.forEach(c=>c.classList.add("in"));
  try{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.dataset.tone)setTone(e.target.dataset.tone);const i=cs.indexOf(e.target)+1;$("#count").textContent=i+" / "+cs.length;$("#prog i").style.width=(i/cs.length*100)+"%"}}),{root:f,threshold:.55});cs.forEach(c=>io.observe(c))}catch(e){cs.forEach(c=>c.classList.add("in"))}
  setTimeout(()=>cs.forEach(c=>c.classList.add("in")),2500)}
 function renderFeed(){const l=ordered();$("#count").textContent="1 / "+l.length;$("#feed").innerHTML=l.length?l.map(card).join(""):`<div class="empty">Nessuna notizia in questa sezione.</div>`;reveal()}
@@ -480,7 +487,7 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
  window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=59;document.documentElement.style.setProperty("--ext",ex+"px");{const F=pf.offsetHeight||ih;const stt=st||(F>ih+2?59:0);document.documentElement.style.setProperty("--stp",(sa?0:stt)+"px");document.documentElement.style.setProperty("--cx",(sa?35:Math.max(0,F-ih-stt))+"px");window.__dbg.F=F}{const hd=document.querySelector("header");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}{const fd=document.getElementById("feed");if(fd&&fd.clientHeight)document.documentElement.style.setProperty("--fh",fd.clientHeight+"px")}document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
  __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);try{const ro=new ResizeObserver(()=>__fit());ro.observe(document.querySelector("header"));ro.observe(document.getElementById("feed"))}catch(e){}if(sa)document.documentElement.classList.add("sa");else document.documentElement.classList.add("nsa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
 $('#date').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v47").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v48").catch(()=>{});
 </script>
 <script>if(window.navigator.standalone||matchMedia("(display-mode:standalone)").matches)document.addEventListener("touchmove",function(e){if(!e.target.closest("#feed,.page,.txt.open,#chips,textarea,.sheet"))e.preventDefault()},{passive:false})</script>
 </body>
