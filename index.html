@@ -270,12 +270,17 @@ header .brand b,header .date,#ver{text-shadow:0 1px 14px rgba(0,0,0,.55)}
 /* v41: sfumatura morbida in alto, dello stesso colore che Safari dipinge dietro l'orario */
 header,#app[data-v="feed"] header{background:linear-gradient(180deg,var(--tone,#0b0d14) 0,var(--tone,#0b0d14) 18%,transparent 100%)!important}
 html,body{transition:background-color .4s}
+
+/* v42: card alta quanto l'area visibile, niente card che spunta; sfumatura in basso col colore della card */
+.card{height:var(--fh,100%)!important;min-height:var(--fh,100%)}
+#bfade{position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,var(--tone,#0b0d14))}
+#app[data-v="saved"] #bfade,#app[data-v="prefs"] #bfade{display:none}
 </style>
 </head>
 <body>
-<div id="app" data-v="feed">
+<div id="app" data-v="feed"><div id="bfade"></div>
  <header>
-  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v41</div></div><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v42</div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -453,10 +458,10 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
 
 (function(){const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none";document.body.appendChild(pr);const pf=document.createElement("div");pf.style.cssText="position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none";document.body.appendChild(pf);
  const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
- window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=59;document.documentElement.style.setProperty("--ext",ex+"px");{const F=pf.offsetHeight||ih;const stt=st||(F>ih+2?59:0);document.documentElement.style.setProperty("--stp",(sa?0:stt)+"px");document.documentElement.style.setProperty("--cx",(sa?35:Math.max(0,F-ih-stt))+"px");window.__dbg.F=F}{const hd=document.querySelector("header");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
- __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);if(sa)document.documentElement.classList.add("sa");else document.documentElement.classList.add("nsa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
+ window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=59;document.documentElement.style.setProperty("--ext",ex+"px");{const F=pf.offsetHeight||ih;const stt=st||(F>ih+2?59:0);document.documentElement.style.setProperty("--stp",(sa?0:stt)+"px");document.documentElement.style.setProperty("--cx",(sa?35:Math.max(0,F-ih-stt))+"px");window.__dbg.F=F}{const hd=document.querySelector("header");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}{const fd=document.getElementById("feed");if(fd&&fd.clientHeight)document.documentElement.style.setProperty("--fh",fd.clientHeight+"px")}document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
+ __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);try{const ro=new ResizeObserver(()=>__fit());ro.observe(document.querySelector("header"));ro.observe(document.getElementById("feed"))}catch(e){}if(sa)document.documentElement.classList.add("sa");else document.documentElement.classList.add("nsa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
 $('#date').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v41").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v42").catch(()=>{});
 </script>
 </body>
 </html>
