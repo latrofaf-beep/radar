@@ -1,6 +1,5 @@
 name: aggiorna-notizie
 on:
-  schedule: [{cron: "0 5 * * *"}]
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
