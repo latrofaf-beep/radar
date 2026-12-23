@@ -76,7 +76,7 @@ input[type=search]{width:100%;padding:13px 16px;border-radius:16px;border:1px so
 /* ===== PREMIUM ===== */
 .card{background:var(--card)!important;color:var(--ink);padding:0;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgba(15,18,40,.35);overflow:hidden}
 .card::before,.card::after{display:none}
-.media{position:relative;flex:none;height:min(21%,160px);min-height:100px;background:#111}
+.media{position:relative;flex:none;height:min(31%,210px);min-height:136px;background:#111}
 .media svg,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 38%,rgba(0,0,0,.35) 100%)}
 .media .pill{position:absolute;z-index:2;left:14px;top:14px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#fff;background:rgba(20,20,30,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:7px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.22)}
@@ -100,6 +100,34 @@ input[type=search]{width:100%;padding:13px 16px;border-radius:16px;border:1px so
 .ic>.on{color:var(--a);border-color:var(--a)}
 .ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chip.on{background:var(--ink);color:var(--bg)}
+
+/* ===== PREMIUM 2 ===== */
+.media{background:#0c0d14}
+.mesh{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 12% 8%,var(--c1) 0,transparent 58%),radial-gradient(90% 90% at 92% 22%,var(--c2) 0,transparent 55%),radial-gradient(120% 100% at 50% 120%,var(--c3) 20%,transparent 70%),var(--c3)}
+.mesh::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mesh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.mesh .gl{position:absolute;width:150px;height:150px;right:-18px;bottom:-26px;opacity:.2}
+.mesh .gl.c{width:84px;height:84px;right:50%;bottom:50%;transform:translate(50%,50%);opacity:.92;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.mesh .stat{position:absolute;left:20px;bottom:16px;right:90px;color:#fff;z-index:0;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.mesh .stat b{display:block;font-family:ui-serif,"New York",Georgia,serif;font-size:clamp(40px,12vw,54px);line-height:.95;letter-spacing:-1.5px;font-weight:700}
+.mesh .stat span{display:block;margin-top:6px;font-size:12.5px;opacity:.88;font-weight:500;max-width:240px;line-height:1.25}
+.media::after{display:none}
+.mesh>img+*{display:none}
+.media .tags{left:auto;right:14px;bottom:12px}
+.media .pill{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.28)}
+.media .flag{top:14px}
+.card{border-radius:30px;border:0;box-shadow:0 30px 60px -30px rgba(10,12,35,.45),0 0 0 1px var(--line)}
+[data-t=dark] .card{background:linear-gradient(180deg,#171a2b,#12141f)!important}
+.card h2{letter-spacing:-.6px}
+.cb>*{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.card.in .cb>*{opacity:1;transform:none}.card.in .cb>*:nth-child(2){transition-delay:.06s}.card.in .cb>*:nth-child(3){transition-delay:.12s}.card.in .cb>*:nth-child(4){transition-delay:.18s}
+.ic>*{transition:transform .15s ease,background .2s}.ic>*:active{transform:scale(.92)}
+.chip{border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);display:flex;align-items:center;gap:7px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--d,var(--mute))}
+.chip.on{box-shadow:none}
+nav{border-radius:24px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand b{font-family:ui-serif,"New York",Georgia,serif;font-size:26px;letter-spacing:-.8px}
 </style>
 </head>
 <body>
@@ -114,9 +142,9 @@ input[type=search]{width:100%;padding:13px 16px;border-radius:16px;border:1px so
   <section class="view page" id="prefs"></section>
  </main>
  <nav>
-  <button data-v="feed" class="on"><span>✦</span>Per te</button>
-  <button data-v="saved"><span>🔖</span>Archivio</button>
-  <button data-v="prefs"><span>⚙︎</span>Profilo</button>
+  <button data-v="feed" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Per te</button>
+  <button data-v="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Archivio</button>
+  <button data-v="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>Profilo</button>
  </nav>
 </div>
 <div class="sheet" id="li"><div>
@@ -147,6 +175,7 @@ const SECTIONS={
  finanza:{c:"#12805c",n:"Finanza",e:"💶",g:"linear-gradient(145deg,#0f9d58,#0b5d3a)"},
  allerta:{c:"#d92d3a",n:"Allerta impatto",e:"📈",g:"linear-gradient(145deg,#ef4444,#7f1d1d)"}
 };
+const KEY={"n1": ["+71%", "gas ai clienti vulnerabili, su un anno"], "n2": ["31,4 €", "ogni 100 kWh in Italia · media UE 28,3"], "n3": ["45", "città misurate da AGCOM sul 5G"], "n4": ["30,5%", "quota del noleggio sulle immatricolazioni"], "p1": ["12,99 €", "al mese · 300 GB in 5G"], "a2": ["210 sì", "alla Camera · ora tocca al Senato"], "u2": ["400 MW", "centrale a gas con cattura della CO₂"]};
 const GEO={"n1": "I", "n2": "M", "n3": "I", "n4": "I", "n5": "M", "n6": "M", "n7": "M"};
 const NEWS=[
 {id:"n1",s:"energia",real:true,t:"Gas ai clienti vulnerabili: dicembre a 1,7901 €/Smc",b:"ARERA fissa il prezzo del gas per i clienti vulnerabili a 1,7901 €/Smc: +1,2% sul mese precedente e +71% su un anno fa. La luce resta a 0,4343 €/kWh, valore deciso a ottobre e valido fino a dicembre.",src:"Switcho",art:"Switcho.it",url:"https://www.switcho.it/blog/luce-gas/prezzo-gas-arera-dicembre-2026/",d:"09/12/2026",why:"È il riferimento regolato (ARERA) che i clienti confrontano con le tue offerte: utile per argomentare i prezzi."},
@@ -174,13 +203,11 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 function theme(){const t=st.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.t=t}
 function score(n){let v=0;for(const [id,x] of Object.entries(st.votes)){const o=items.find(i=>i.id===id);if(o&&o.s===n.s)v+=x}return v}
 function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);return l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real))}
-function chips(){const c=$("#chips");c.innerHTML="";const mk=(k,l)=>{const b=document.createElement("button");b.className="chip"+(cur===k?" on":"");b.textContent=l;b.onclick=()=>{cur=k;chips();renderFeed();$("#feed").scrollTo(0,0)};c.appendChild(b)};mk("all","✦ Tutte");for(const k in SECTIONS)mk(k,SECTIONS[k].e+" "+SECTIONS[k].n)}
+function chips(){const c=$("#chips");c.innerHTML="";const mk=(k,l,d)=>{const b=document.createElement("button");b.className="chip"+(cur===k?" on":"");b.innerHTML=(d?`<i style="--d:${d}"></i>`:"")+l;b.onclick=()=>{cur=k;chips();renderFeed();$("#feed").scrollTo(0,0)};c.appendChild(b)};mk("all","Tutte");for(const k in SECTIONS)mk(k,SECTIONS[k].n,SECTIONS[k].c)}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function wa(n){const txt=`${n.t}\n(${n.art}) ${n.url||""}`;return"https://wa.me/?text="+encodeURIComponent(txt)}
 function hs(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
-function art(n){const h=hs(n.id),a=h%60,S=SECTIONS[n.s];
- const bg=`<defs><linearGradient id="g${n.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect x="-400" y="-400" width="900" height="900" fill="url(#g${n.id})"/><circle cx="${20+a}" cy="${70-a/2}" r="30" fill="#fff" opacity=".15"/>`;
- const W='stroke="#fff" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+function art(n){const P={"energia": ["#ff8a1f", "#ff3d68", "#2a1250"], "telefonia": ["#2f80ff", "#8a5cff", "#0a1747"], "noleggio": ["#16d3a1", "#0a8fb3", "#052a33"], "ai": ["#6a6bff", "#c06cff", "#10103a"], "imparare": ["#ffb347", "#ff5f8f", "#34172a"], "salute": ["#3ddc97", "#16a6b6", "#052d26"], "idee": ["#ffc247", "#ff7a3d", "#35190a"], "leader": ["#8b6bff", "#4b2bd0", "#140a38"], "finanza": ["#27d17f", "#0c9d6a", "#04271c"], "allerta": ["#ff4d5a", "#b3122b", "#2a060c"]};const [a,b,c]=P[n.s]||P.ai;const W='stroke="#fff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
  const G={
  energia:`<path d="M48 14 28 48h16l-4 26 22-36H46z" fill="#fff" stroke="none"/>`,
  telefonia:`<path ${W} d="M26 40a26 26 0 0 1 36 0M34 49a15 15 0 0 1 20 0"/><circle cx="44" cy="60" r="4" fill="#fff"/><path ${W} d="M44 64v12"/>`,
@@ -194,9 +221,10 @@ function art(n){const h=hs(n.id),a=h%60,S=SECTIONS[n.s];
  finanza:`<path ${W} d="M16 68 34 46l12 10 26-30M56 26h16v16"/>`,
  allerta:`<path ${W} d="M16 64 32 40l12 12 14-26 14 14"/><path ${W} d="M44 70v0"/><circle cx="68" cy="68" r="6" fill="#fff"/>`
  };
- const fb=`<svg viewBox="0 0 88 88" preserveAspectRatio="xMidYMid meet" style="background:${S.g}">${bg}<g transform="translate(44 44) scale(1.05) translate(-44 -44)" opacity=".92">${G[n.s]}</g></svg>`;
- if(n.img)return `${fb}<img src="${n.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
- return fb}
+ const k=KEY[n.id];
+ const glyph=`<svg class="gl" viewBox="0 0 88 88">${G[n.s]||""}</svg>`;
+ const body=k?`<div class="stat"><b>${k[0]}</b><span>${k[1]}</span></div>${glyph}`:glyph.replace('class="gl"','class="gl c"');
+ return `<div class="mesh" style="--c1:${a};--c2:${b};--c3:${c}">${body}${n.img?`<img src="${n.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`}
 function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id];
  const I={save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.8z"/></svg>',out:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>'};
  return `<article class="card" style="--a:${S.c}">
@@ -206,7 +234,10 @@ function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.i
  <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}</div>
  <div class="bar2"><div class="ic"><button aria-label="Mi interessa" data-a="up" data-id="${n.id}" class="${v===1?"on":""}">👍</button><button aria-label="Non mi interessa" data-a="down" data-id="${n.id}" class="${v===-1?"on":""}">👎</button><button aria-label="Salva" data-a="save" data-id="${n.id}" class="${sv?"on":""}">${I.save}</button>${n.url?`<a aria-label="WhatsApp" href="${wa(n)}" target="_blank" rel="noopener">${I.wa}</a>`:""}<button aria-label="Post LinkedIn" data-a="li" data-id="${n.id}"><b style="font-size:15px">in</b></button>${n.url?`<a aria-label="Leggi l'originale" href="${n.url}" target="_blank" rel="noopener">${I.out}</a>`:""}</div></div>
  </article>`}
-function renderFeed(){const l=ordered();$("#count").textContent=l.length+" notizie · max 30 al giorno";$("#feed").innerHTML=l.length?l.map(card).join(""):`<div class="empty">Nessuna notizia in questa sezione.</div>`}
+let io;function reveal(){const f=$("#feed");if(io)io.disconnect();const cs=[...f.querySelectorAll(".card")];if(!cs.length)return;cs[0].classList.add("in");
+ try{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const i=cs.indexOf(e.target)+1;$("#count").textContent=i+" / "+cs.length}}),{root:f,threshold:.55});cs.forEach(c=>io.observe(c))}catch(e){cs.forEach(c=>c.classList.add("in"))}
+ setTimeout(()=>cs.forEach(c=>c.classList.add("in")),2500)}
+function renderFeed(){const l=ordered();$("#count").textContent="1 / "+l.length;$("#feed").innerHTML=l.length?l.map(card).join(""):`<div class="empty">Nessuna notizia in questa sezione.</div>`;reveal()}
 function renderSaved(){const q=$("#q").value.toLowerCase().trim();const l=items.filter(n=>st.saved.includes(n.id)&&(!q||(n.t+n.b+n.src+SECTIONS[n.s].n).toLowerCase().includes(q)));
  $("#savedList").innerHTML=l.length?l.map(n=>`<div class="row"><small style="color:var(--mute)">${SECTIONS[n.s].e} ${SECTIONS[n.s].n}${n.d?" · "+n.d:""}</small><h3>${esc(n.t)}</h3><p>${n.url?"dal "+esc(n.src):"Esempio"}</p><div class="acts">${n.url?`<a href="${n.url}" target="_blank" rel="noopener">Originale ↗</a><a href="${wa(n)}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button data-a="save" data-id="${n.id}">Rimuovi</button></div></div>`).join(""):`<div class="empty">${q?"Nessun risultato.":"Non hai ancora salvato nulla.<br>Tocca “Salva” su una notizia."}</div>`}
 function renderPrefs(){const tot=Object.values(st.votes).length;
