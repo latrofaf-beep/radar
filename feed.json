@@ -1,7 +1,7 @@
 [
  {
   "id": "u1",
-  "s": "estero",
+  "s": "energia",
   "real": true,
   "t": "Washington: incentivi alle pompe di calore nel nuovo codice energetico",
   "b": "Lo Stato di Washington ha approvato norme per gli edifici commerciali, in vigore da maggio, che incentivano il passaggio alle pompe di calore quando si sostituisce l'aria condizionata centralizzata.",
@@ -10,11 +10,12 @@
   "url": "https://www.utilitydive.com/news/washington-state-passes-heat-pump-forward-commercial-energy-code/886298/",
   "d": "21/12/2026",
   "why": "Segnale dall'estero: la regolazione spinge l'elettrificazione degli edifici, un tema che toccherà anche le offerte luce e gas in Italia.",
-  "img": "https://imgproxy.divecdn.com/7BmcFplseY9FY9J_DwJBMoWRR0Mdv4GfI94Kd1cI24U/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMzMyMjMzNDA0LmpwZw==.webp"
+  "img": "https://imgproxy.divecdn.com/7BmcFplseY9FY9J_DwJBMoWRR0Mdv4GfI94Kd1cI24U/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMzMyMjMzNDA0LmpwZw==.webp",
+  "g": "M"
  },
  {
   "id": "u2",
-  "s": "estero",
+  "s": "energia",
   "real": true,
   "t": "USA: al via una grande centrale a gas con cattura della CO2, sostenuta da Google",
   "b": "È iniziata la costruzione del Broadwing Energy Center (400 MW, Illinois), progettato per stoccare in loco oltre 2 milioni di tonnellate di CO2 l'anno. Potrebbe essere la prima del genere negli USA.",
@@ -23,7 +24,8 @@
   "url": "https://www.utilitydive.com/news/construction-begins-on-large-gas-plant-with-carbon-capture-possibly-a-firs/886295/",
   "d": "18/12/2026",
   "why": "I grandi gruppi tecnologici finanziano direttamente la produzione di energia: tendenza che può cambiare i prezzi e i contratti per le aziende.",
-  "img": "https://imgproxy.divecdn.com/aiovwBcfrMa2KgS1soPIgqDFAEg2kEEwqO9IwIxfmQU/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9BTURfRGVjYXR1ci5qcGc=.webp"
+  "img": "https://imgproxy.divecdn.com/aiovwBcfrMa2KgS1soPIgqDFAEg2kEEwqO9IwIxfmQU/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9BTURfRGVjYXR1ci5qcGc=.webp",
+  "g": "M"
  },
  {
   "id": "p1",
@@ -36,7 +38,8 @@
   "url": "https://www.punto-informatico.it/iliad-top-30-mondo-a-1299-euro-al-mese-per-sempre-300-gb-in-5g-e-30-gb-extra-per-viaggiare-in-oltre-110-paesi/",
   "d": "22/12/2026",
   "why": "Offerta di un concorrente diretto: guarda come usa il roaming internazionale come leva di prezzo.",
-  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Iliad-top-30-Mondo-offerta.jpg"
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Iliad-top-30-Mondo-offerta.jpg",
+  "g": "I"
  },
  {
   "id": "p2",
@@ -49,7 +52,8 @@
   "url": "https://www.punto-informatico.it/samsung-exynos-2700-chip-galaxy-s27/",
   "d": "22/12/2026",
   "why": "I nuovi smartphone guidano i cambi di operatore e le promozioni di inizio anno.",
-  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Samsung-Exynos-2700.jpg"
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Samsung-Exynos-2700.jpg",
+  "g": "M"
  },
  {
   "id": "p3",
@@ -62,7 +66,8 @@
   "url": "https://www.punto-informatico.it/anthropic-avvicina-automiglioramento-ricorsivo/",
   "d": "22/12/2026",
   "why": "Se i modelli iniziano a migliorarsi da soli, gli strumenti che usi cambieranno più in fretta di quanto pianifichi.",
-  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Anthropic.jpg"
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Anthropic.jpg",
+  "g": "M"
  },
  {
   "id": "a1",
@@ -74,7 +79,8 @@
   "art": "ANSA",
   "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/cdm-approva-decreto-net-zero-per-gli-investimenti-dellindustria-green_dfc4f847-b6ef-4a9f-8da2-e157a5f6ae13.html",
   "d": "22/12/2026",
-  "why": "Riguarda gli investimenti nell'industria energetica pulita: può influire sugli incentivi e sul mercato dell'energia."
+  "why": "Riguarda gli investimenti nell'industria energetica pulita: può influire sugli incentivi e sul mercato dell'energia.",
+  "g": "I"
  },
  {
   "id": "a2",
@@ -86,6 +92,7 @@
   "art": "ANSA",
   "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/la-camera-approva-la-manovra-con-210-si-il-testo-passa-al-senato_7628a628-a411-49a4-b9f7-d0d14a3a1d38.html",
   "d": "22/12/2026",
-  "why": "La manovra definisce tasse e incentivi dell'anno prossimo: conviene seguirne l'esito. Solo informazione, non un consiglio finanziario."
+  "why": "La manovra definisce tasse e incentivi dell'anno prossimo: conviene seguirne l'esito. Solo informazione, non un consiglio finanziario.",
+  "g": "I"
  }
 ]

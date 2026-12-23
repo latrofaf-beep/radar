@@ -2,12 +2,11 @@
 e assegna la sezione per parole chiave. NON testato in produzione: da provare alla prima installazione."""
 import json, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET, hashlib, datetime
 FEEDS = {  # sezione: [(nome fonte, url RSS, lingua)]
- "estero":[("Utility Dive","https://www.utilitydive.com/feeds/news/","en")],
  "telefonia":[("Punto Informatico","https://www.punto-informatico.it/feed/","it")],
- "energia":[("ANSA Economia","https://www.ansa.it/sito/notizie/economia/economia_rss.xml","it")],
+ "energia":[("ANSA Economia","https://www.ansa.it/sito/notizie/economia/economia_rss.xml","it"),("Utility Dive","https://www.utilitydive.com/feeds/news/","en")],
  "ai":[("MIT Technology Review","https://www.technologyreview.com/feed/","en")],
 }
-KW={"telefonia":["mobile","5g","iliad","tim","windtre","vodafone","fastweb","agcom","operator","smartphone"],"energia":["energia","luce","gas","bollett","arera","net-zero","rinnovabil"],"ai":["ai","intelligenza artificiale","chatgpt","claude","gemini","openai","anthropic"],"estero":["utility","energy","grid","retail","heat pump","tariff","ev "]}
+KW={"telefonia":["mobile","5g","iliad","tim","windtre","vodafone","fastweb","agcom","operator","smartphone"],"energia":["utility","energy","grid","heat pump","tariff","energia","luce","gas","bollett","arera","net-zero","rinnovabil"],"ai":["ai","intelligenza artificiale","chatgpt","claude","gemini","openai","anthropic"]}
 MAX_TOTAL = 30
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"radar-feed"}), timeout=20).read()
@@ -36,7 +35,7 @@ for sec, feeds in FEEDS.items():
             title, link = clean(it.findtext("title")), it.findtext("link") or ""
             desc = clean(it.findtext("description"))[:400]
             out.append({"id":hashlib.md5(link.encode()).hexdigest()[:8],"s":sec,"real":True,"t":(tr(title) if lang=='en' else title),"b":(tr(desc) if lang=="en" else desc) or "Apri l'originale per il testo.",
-              "img":thumb(it),"src":name,"art":name,"url":link,"d":datetime.date.today().strftime("%d/%m/%Y"),
+              "img":thumb(it),"g":"I" if lang=="it" else "M","src":name,"art":name,"url":link,"d":datetime.date.today().strftime("%d/%m/%Y"),
               "why":"Notizia dalla fonte che segui in questa sezione (la riga personalizzata richiede un passaggio IA, vedi README)."})
 try: old = json.load(open("feed.json"))
 except Exception: old = []
