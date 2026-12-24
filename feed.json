@@ -15,24 +15,6 @@
   "a": true
  },
  {
-  "id": "u2",
-  "s": "energia",
-  "real": true,
-  "t": "USA: al via una grande centrale a gas con cattura della CO2, sostenuta da Google",
-  "b": "È iniziata la costruzione del Broadwing Energy Center (400 MW, Illinois), progettato per stoccare in loco oltre 2 milioni di tonnellate di CO2 l'anno. Potrebbe essere la prima del genere negli USA.",
-  "src": "Utility Dive",
-  "art": "Utility Dive",
-  "url": "https://www.utilitydive.com/news/construction-begins-on-large-gas-plant-with-carbon-capture-possibly-a-firs/886295/",
-  "d": "18/12/2026",
-  "why": "I grandi gruppi tecnologici finanziano direttamente la produzione di energia: tendenza che può cambiare i prezzi e i contratti per le aziende.",
-  "img": "https://imgproxy.divecdn.com/aiovwBcfrMa2KgS1soPIgqDFAEg2kEEwqO9IwIxfmQU/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9BTURfRGVjYXR1ci5qcGc=.webp",
-  "g": "M",
-  "k": [
-   "400 MW",
-   "centrale a gas con cattura della CO₂"
-  ]
- },
- {
   "id": "p1",
   "s": "telefonia",
   "real": true,
@@ -107,114 +89,230 @@
   ]
  },
  {
-  "id": "n1",
-  "img": "https://cdn-switchoit.pressidium.com/blog/wp-content/uploads/2026/12/prezzo-gas-arera-dicembre-2026.png",
+  "id": "e1",
   "s": "energia",
   "real": true,
-  "t": "Gas ai clienti vulnerabili: dicembre a 1,7901 €/Smc",
-  "b": "ARERA fissa il prezzo del gas per i clienti vulnerabili a 1,7901 €/Smc: +1,2% sul mese precedente e +71% su un anno fa. La luce resta a 0,4343 €/kWh, valore deciso a ottobre e valido fino a dicembre.",
-  "src": "Switcho",
-  "art": "Switcho.it",
-  "url": "https://www.switcho.it/blog/luce-gas/prezzo-gas-arera-dicembre-2026/",
-  "d": "09/12/2026",
-  "why": "È il riferimento regolato (ARERA) che i clienti confrontano con le tue offerte: utile per argomentare i prezzi.",
-  "g": "I",
-  "k": [
-   "+71%",
-   "gas ai clienti vulnerabili, su un anno"
-  ]
- },
- {
-  "id": "n2",
-  "img": "https://images.euronews.com/articles/stories/09/98/90/47/1200x675_cmsv2_45064017-539b-5073-a425-3042df0bb5d7-9989047.jpg",
-  "s": "energia",
-  "real": true,
-  "t": "Elettricità: l'Italia è la quinta più cara d'Europa",
-  "b": "Nel primo semestre 2026 i prezzi UE sono scesi (luce −1,6%, gas −3,5%). L'Italia paga la luce 31,4 € ogni 100 kWh, contro una media UE di 28,3; sul gas 11,4 € contro 11.",
-  "src": "Euronews",
-  "art": "Euronews",
-  "url": "https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most",
-  "d": "12/11/2026",
-  "why": "Dato confrontabile a livello internazionale: ottimo per posizionare il mercato italiano nei tuoi ragionamenti.",
+  "t": "Texas approva l'accordo nucleare Amazon-Vistra per il data center",
+  "b": "Le condizioni richiedono che il data center riduca il carico e che Vistra renda disponibile l'impianto alla rete ERCOT in caso di emergenza.",
+  "src": "Utility Dive",
+  "art": "Utility Dive",
+  "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
+  "d": "22/12/2026",
+  "why": "I grandi consumatori che si agganciano direttamente a una centrale stanno ridefinendo regole e prezzi dell'energia: un tema da seguire per i contratti business.",
   "g": "M",
-  "k": [
-   "31,4 €",
-   "ogni 100 kWh in Italia · media UE 28,3"
-  ]
+  "tr": false
  },
  {
-  "id": "n3",
-  "s": "telefonia",
-  "real": true,
-  "t": "AGCOM misura le reti 5G in 45 città",
-  "b": "Parte la campagna “Misura Internet Mobile 2026”: drive test su Fastweb-Vodafone, Iliad, TIM e WINDTRE per velocità, latenza e streaming. I risultati definitivi sono attesi a febbraio 2027.",
-  "src": "Segugio.it",
-  "art": "Segugio.it",
-  "url": "https://tariffe.segugio.it/news-tariffe/5g-agcom-misura-davvero-le-reti-in-45-citta-chi-sara-il-piu-veloce-00048471.aspx",
-  "d": "20/10/2026",
-  "why": "Il verdetto AGCOM sulle reti sposterà la percezione di qualità tra i concorrenti: segna febbraio 2027.",
-  "g": "I",
-  "k": [
-   "45",
-   "città misurate da AGCOM sul 5G"
-  ]
- },
- {
-  "id": "n4",
-  "img": "https://static.lespresso.it/fullwidth/093/bff02b4d-6c13-93de-9250-1523c41f5093.webp",
-  "s": "noleggio",
-  "real": true,
-  "t": "Il noleggio vale il 30,5% delle immatricolazioni",
-  "b": "Nei primi 11 mesi del 2026 oltre 519.000 immatricolazioni a noleggio (+5,4%). Dataforce stima 546.000 a fine anno e 564.000 nel 2027. Aniasa teme che norme europee mettano a rischio deducibilità dei costi e detraibilità IVA.",
-  "src": "L'Espresso",
-  "art": "L'Espresso",
-  "url": "https://lespresso.it/c/mobilita/2026/12/18/noleggio-automobili-leasing-auto-mobilita-mercato-automobilistico-crescita-immatricolazioni-2026-2027/66540",
-  "d": "18/12/2026",
-  "why": "Crescita +3,3% attesa nel 2027, ma il rischio fiscale europeo può cambiare la convenienza per le aziende.",
-  "g": "I",
-  "k": [
-   "30,5%",
-   "quota del noleggio sulle immatricolazioni"
-  ]
- },
- {
-  "id": "n5",
+  "id": "e2",
   "s": "energia",
   "real": true,
-  "t": "Energia: dalle bollette al “servizio che si gestisce da solo”",
-  "b": "Secondo Kaluza i fornitori più avanzati passano a tariffe prevedibili, orchestrano batterie, auto elettriche e pompe di calore per alleggerire la rete e automatizzano le scelte al posto del cliente.",
-  "src": "Kaluza",
-  "art": "Kaluza (software per fornitori di energia, UK)",
-  "url": "https://www.kaluza.com/blog/five-shifts-shaping-energy-retail-in-2026",
-  "d": "10/02/2026",
-  "why": "Tendenza già in atto fuori Italia e ancora poco diffusa da noi: spunto per offerte di nuova generazione. Nota: è un'analisi di un'azienda che vende queste soluzioni.",
+  "t": "USA: la trasmissione pesa per il 20% sull'aumento dei prezzi dell'elettricità",
+  "b": "Secondo un report del Lawrence Berkeley National Laboratory, i costi delle attrezzature crescono più dell'inflazione e i progetti avviati dalle utility ricevono meno controllo regolatorio.",
+  "src": "Utility Dive",
+  "art": "Utility Dive",
+  "url": "https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/",
+  "d": "22/12/2026",
+  "why": "Mostra quanto i costi di rete incidano sulla bolletta: argomento utile quando spieghi ai clienti da dove arrivano i rincari.",
   "g": "M",
-  "a": true
+  "tr": false,
+  "k": [
+   "20%",
+   "dell'aumento dei prezzi al dettaglio, dalla trasmissione"
+  ]
  },
  {
-  "id": "n6",
+  "id": "e3",
+  "s": "energia",
+  "real": true,
+  "t": "Texas: i grandi consumatori pagheranno la rete sull'85% della punta di domanda",
+  "b": "Secondo l'ordinanza della PUCT, la fatturazione parte dalla messa in servizio delle infrastrutture, indipendentemente dall'uso effettivo della capacità.",
+  "src": "Utility Dive",
+  "art": "Utility Dive",
+  "url": "https://www.utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+  "d": "21/12/2026",
+  "why": "Un modello di tariffazione per i grandi carichi (come i data center) che potrebbe fare scuola anche in Europa.",
+  "g": "M",
+  "tr": false,
+  "a": true,
+  "k": [
+   "85%",
+   "della punta di domanda: base di fatturazione"
+  ]
+ },
+ {
+  "id": "e4",
+  "s": "energia",
+  "real": true,
+  "t": "Fotovoltaico: vexuvo vince le gare Fer X per 106 megawatt",
+  "b": "I progetti sono nelle province di Napoli, Modena, Nuoro e Rovigo.",
+  "src": "ANSA",
+  "art": "ANSA",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/fotovoltaico-vexuvo-vince-gare-fer-x-per-106-megawatt_b4c7fb76-d466-439f-a0a0-3edd5ac3f872.html",
+  "d": "22/12/2026",
+  "why": "Mostra come le gare Fer X stanno assegnando nuova capacità rinnovabile in Italia.",
+  "g": "I",
+  "tr": false,
+  "k": [
+   "106 MW",
+   "vinti alle gare Fer X"
+  ]
+ },
+ {
+  "id": "f1",
+  "s": "finanza",
+  "real": true,
+  "t": "Spread Btp-Bund a 105 punti base, il decennale al 4,28%",
+  "b": "Lo spread chiude in rialzo a 105 punti base. Il rendimento dei decennali italiani sale di 7 punti al 4,28%.",
+  "src": "ANSA",
+  "art": "ANSA",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/lo-spread-btp-bund-chiude-in-rialzo-a-105-punti-base_8f505b0c-fb13-4d04-a4ec-983432320475.html",
+  "d": "22/12/2026",
+  "why": "Il costo del debito italiano influenza tassi e finanziamenti, anche quelli dei contratti di noleggio. Solo informazione, non un consiglio di investimento.",
+  "g": "I",
+  "tr": false,
+  "k": [
+   "105 pb",
+   "spread Btp-Bund · decennale 4,28%"
+  ]
+ },
+ {
+  "id": "f2",
+  "s": "finanza",
+  "real": true,
+  "t": "Borsa di Milano chiude a +0,59%, il Ftse Mib a 50.635 punti",
+  "b": "L'indice sale con Banco, Azimut e Nexi, mentre vendono su Stm e Technoprobe. Anche le altre Borse europee chiudono in rialzo.",
+  "src": "ANSA",
+  "art": "ANSA",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/borsa-milano-chiude-in-rialzo-059_224e08ff-08b3-4e85-9959-567606a774ef.html",
+  "d": "22/12/2026",
+  "why": "Fotografia dell'umore dei mercati a fine anno. Solo informazione, non un consiglio di acquisto o vendita.",
+  "g": "I",
+  "tr": false,
+  "k": [
+   "+0,59%",
+   "Ftse Mib a 50.635 punti"
+  ]
+ },
+ {
+  "id": "f3",
+  "s": "finanza",
+  "real": true,
+  "t": "Ifis cede a Hoist Finance il 75% dei suoi Npl per 1 miliardo",
+  "b": "A Hipoges va l'esclusiva per la piattaforma di gestione dei crediti.",
+  "src": "ANSA",
+  "art": "ANSA",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/ifis-cedera-a-hoist-finance-il-75-dei-suoi-npl-per-1-miliardo_1c32f5f6-c33c-49e8-9145-1093a4e7a8a5.html",
+  "d": "22/12/2026",
+  "why": "Il mercato dei crediti deteriorati si muove: utile se gestisci recupero crediti e morosità dei clienti. Solo informazione.",
+  "g": "I",
+  "tr": false,
+  "k": [
+   "1 mld",
+   "per il 75% degli Npl Ifis"
+  ]
+ },
+ {
+  "id": "f4",
+  "s": "finanza",
+  "real": true,
+  "t": "Il Cdm approva il Milleproroghe e la Nota di variazione al bilancio",
+  "b": "Via libera del Consiglio dei ministri al decreto Milleproroghe; approvata anche la Nota di variazione al bilancio.",
+  "src": "ANSA",
+  "art": "ANSA",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/via-libera-del-consiglio-dei-ministri-al-decreto-milleproroghe_c1c59966-3e96-4aed-8f26-a043142cb214.html",
+  "d": "22/12/2026",
+  "why": "Il Milleproroghe sposta scadenze che possono toccare i tuoi settori: controlla il testo definitivo prima di agire.",
+  "g": "I",
+  "tr": false
+ },
+ {
+  "id": "f5",
+  "s": "finanza",
+  "real": true,
+  "t": "La Guardia di Finanza potrebbe chiedere l'IVA sui servizi gratuiti di Spotify, TikTok e Google",
+  "b": "Secondo Punto Informatico, la GdF potrebbe chiedere il versamento dell'IVA sui servizi offerti gratis in cambio dei dati.",
+  "src": "Punto Informatico",
+  "art": "Punto Informatico",
+  "url": "https://www.punto-informatico.it/gdf-chiede-iva-servizi-gratuiti-spotify-tiktok-google/",
+  "d": "22/12/2026",
+  "why": "Un precedente sul valore fiscale dei dati: tema che può toccare chi, come le telco, scambia servizi con dati.",
+  "g": "I",
+  "tr": false,
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/guardia_di_finanza.jpg"
+ },
+ {
+  "id": "i1",
   "s": "ai",
   "real": true,
-  "t": "OpenAI lancia GPT-6.3 Astra",
-  "b": "Dall'11 dicembre il modello è disponibile nei piani ChatGPT a pagamento, in Codex e via API. Nella stessa settimana Google ha esteso a livello globale il suo agente Gemini per le aziende.",
-  "src": "SoftwareReviews",
-  "art": "SoftwareReviews (riepilogo settimanale)",
-  "url": "https://www.softwarereviews.com/vendor-technology-notes/big-5-ai-vendor-roundup-week-of-december-7-2026",
-  "d": "07/12/2026",
-  "why": "Se usi ChatGPT a pagamento hai già accesso al modello nuovo: vale la pena provarlo su offerte e mail commerciali.",
-  "g": "M"
+  "t": "Anthropic presenta Claude Opus 5.6 e Claude Sonnet 5.6",
+  "b": "Nuovi modelli per programmazione, analisi e lavoro visivo, annunciati il 21 dicembre.",
+  "src": "Anthropic",
+  "art": "Anthropic",
+  "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "d": "21/12/2026",
+  "why": "Sono i modelli che usi tu: capire cosa cambia ti aiuta a sfruttarli meglio nel lavoro commerciale.",
+  "g": "M",
+  "tr": false
  },
  {
-  "id": "n7",
+  "id": "i2",
   "s": "ai",
   "real": true,
-  "t": "Anthropic limita la ricerca sulla rottura della crittografia",
-  "b": "L'8 dicembre Anthropic ha vietato l'uso dei suoi modelli per studiare come violare metodi crittografici molto diffusi. Microsoft ha cambiato un'opzione per i clienti 365 che usano Anthropic come sub-fornitore.",
-  "src": "SoftwareReviews",
-  "art": "SoftwareReviews (riepilogo settimanale)",
-  "url": "https://www.softwarereviews.com/vendor-technology-notes/big-5-ai-vendor-roundup-week-of-december-7-2026",
-  "d": "07/12/2026",
-  "why": "Mostra come i fornitori di IA stanno regolando gli usi sensibili: tema di sicurezza e conformità per la tua azienda.",
-  "g": "M"
+  "t": "Anthropic prova un \"limite di velocità\" sull'automiglioramento dell'IA",
+  "b": "Il report racconta cosa si è imparato trattenendo per 14 giorni un nuovo modello di frontiera dalla ricerca sulle capacità.",
+  "src": "Anthropic",
+  "art": "Anthropic",
+  "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+  "d": "21/12/2026",
+  "why": "Mostra come i laboratori cercano di frenare i rischi dell'IA: contesto utile per le regole che arriveranno.",
+  "g": "M",
+  "tr": false,
+  "k": [
+   "14 giorni",
+   "di pausa sulla ricerca sulle capacità"
+  ]
+ },
+ {
+  "id": "i3",
+  "s": "ai",
+  "real": true,
+  "t": "OpenAI lancia ChatGPT for Marketing per campagne fedeli al brand",
+  "b": "OpenAI presenta un plugin che aiuta a creare campagne, brief e contenuti in linea con il brand.",
+  "src": "Punto Informatico",
+  "art": "Punto Informatico",
+  "url": "https://www.punto-informatico.it/chatgpt-for-marketing-aiuta-creare-campagne-fedeli-brand/",
+  "d": "22/12/2026",
+  "why": "Strumenti così possono accelerare brief e materiali per il tuo team commerciale.",
+  "g": "M",
+  "tr": false,
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/ChatGPT-for-marketing.jpg"
+ },
+ {
+  "id": "l1",
+  "s": "allerta",
+  "real": true,
+  "t": "LastPass avverte: falsi avvisi di sicurezza per rubare la master password",
+  "b": "LastPass segnala email false di sicurezza inviate dai criminali per rubare la master password.",
+  "src": "Punto Informatico",
+  "art": "Punto Informatico",
+  "url": "https://www.punto-informatico.it/avviso-lastpass-phishing-rubare-master-password/",
+  "d": "22/12/2026",
+  "why": "Se usi un password manager, non cliccare mai link in email di sicurezza: apri sempre l'app direttamente.",
+  "g": "I",
+  "tr": false
+ },
+ {
+  "id": "l2",
+  "s": "allerta",
+  "real": true,
+  "t": "Coinbase conferma il furto di dati tramite un fornitore esterno",
+  "b": "Dopo un accesso ai sistemi di AU10TIX sono stati rubati dati di alcuni clienti Coinbase usati per la verifica dell'identità. Solo informazione, non un consiglio finanziario.",
+  "src": "Punto Informatico",
+  "art": "Punto Informatico",
+  "url": "https://www.punto-informatico.it/fintech/criptovalute/coinbase-conferma-furto-dati-provider-esterno/",
+  "d": "22/12/2026",
+  "why": "Ricorda il rischio dei fornitori esterni: vale anche per i dati dei tuoi clienti.",
+  "g": "M",
+  "tr": false
  }
 ]
