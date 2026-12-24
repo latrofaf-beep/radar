@@ -1,18 +1,201 @@
 [
  {
-  "id": "u1",
+  "id": "b1",
   "s": "energia",
+  "t": "Decreto Bollette è legge: tetto al gas per produrre elettricità",
+  "b": "La Camera ha approvato in via definitiva il decreto: dal 1° gennaio 2027, per 18 mesi, il gas usato per produrre elettricità ha un tetto di 59,8 €/MWh (il prezzo al PSV indicato è 70,46 €). La differenza viene coperta da un onere in bolletta a carico dei clienti a tariffa variabile; chi ha tariffa fissa non vede cambiamenti.",
+  "src": "ANSA",
+  "art": "Il Decreto Bollette è legge, price cap al gas per la produzione elettrica",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/il-decreto-bollette-e-legge-price-cap-al-gas-per-la-produzione-elettrica_11c0b634-e0df-4ef5-92a2-08c519c74f6e.html",
+  "d": "23/12/2026",
+  "why": "Tocca le offerte a prezzo variabile dal 2027 e non quelle a prezzo fisso: un punto concreto da chiarire con i clienti.",
+  "g": "I",
+  "k": [
+   "59,8 €",
+   "tetto al gas per l'elettricità, €/MWh"
+  ],
   "real": true,
-  "t": "Washington: incentivi alle pompe di calore nel nuovo codice energetico",
-  "b": "Lo Stato di Washington ha approvato norme per gli edifici commerciali, in vigore da maggio, che incentivano il passaggio alle pompe di calore quando si sostituisce l'aria condizionata centralizzata.",
-  "src": "Utility Dive",
-  "art": "Utility Dive",
-  "url": "https://www.utilitydive.com/news/washington-state-passes-heat-pump-forward-commercial-energy-code/886298/",
-  "d": "21/12/2026",
-  "why": "Segnale dall'estero: la regolazione spinge l'elettrificazione degli edifici, un tema che toccherà anche le offerte luce e gas in Italia.",
-  "img": "https://imgproxy.divecdn.com/7BmcFplseY9FY9J_DwJBMoWRR0Mdv4GfI94Kd1cI24U/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMzMyMjMzNDA0LmpwZw==.webp",
+  "tr": false
+ },
+ {
+  "id": "b2",
+  "s": "energia",
+  "t": "Gas ai minimi da agosto: il future di gennaio scende sotto i 65 €/MWh",
+  "b": "Sul mercato di Amsterdam (Ttf, riferimento per l'Europa) il contratto di gennaio cala del 2,4% a 64,8 euro al megawattora, il livello più basso da agosto. La seduta era partita in leggero rialzo (+0,3% a 66,7 €).",
+  "src": "ANSA",
+  "art": "Il gas inverte la rotta e scende (-2,4%) sotto i 65 euro al Megawattora",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/il-gas-inverte-la-rotta-e-scende-24-sotto-i-65-euro-al-megawattora_1d48136b-8548-45e6-b700-a1cd8ce3cb2b.html",
+  "d": "24/12/2026",
+  "why": "Il Ttf è il prezzo di riferimento europeo del gas e orienta le offerte indicizzate.",
+  "g": "I",
+  "k": [
+   "64,8 €",
+   "al MWh, gas Ttf gennaio (−2,4%)"
+  ],
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b3",
+  "s": "energia",
+  "t": "Terna: 1,2 GW di batterie nel Nord Italia a Copenhagen Infrastructure Partners",
+  "b": "Nell'asta del Capacity Market di Terna, Copenhagen Infrastructure Partners si aggiudica contratti di 15 anni per dieci impianti di accumulo a batteria: circa 1,2 GW di potenza e quasi 5 GWh. I lavori partono nel 2027, l'entrata in esercizio è prevista nel 2028.",
+  "src": "ANSA",
+  "art": "Asta Terna per accumuli, Cip si aggiudica contratti per 1,2 Gw di potenza",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/asta-terna-per-accumuli-cip-si-aggiudica-contratti-per-12-gw-di-potenza_1df34799-de52-43f5-a2d7-2a32759f0860.html",
+  "d": "23/12/2026",
+  "why": "Lo stoccaggio in batteria diventa infrastruttura di rete: cambia il contesto per chi vende energia alle imprese.",
+  "g": "I",
+  "k": [
+   "1,2 GW",
+   "di batterie aggiudicate da Terna per 15 anni"
+  ],
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b4",
+  "s": "telefonia",
+  "t": "AGCOM approva i nuovi prezzi all'ingrosso di Fibercop",
+  "b": "L'Autorità ha approvato i listini di Fibercop per l'accesso alla rete: nel 2026 i prezzi restano invariati; negli anni successivi salgono per i servizi su rame e rete mista e scendono per quelli in fibra. Dal 2028 gli aumenti dipendono dal raggiungimento di obiettivi di qualità di Fibercop.",
+  "src": "ANSA",
+  "art": "Agcom, approvati i nuovi prezzi tlc all'ingrosso, sconti per la fibra",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/agcom-approvati-i-nuovi-prezzi-tlc-allingrosso-sconti-per-la-fibra_39ecf386-749c-4848-a7ec-1ec0e93ead49.html",
+  "d": "23/12/2026",
+  "why": "I costi all'ingrosso della rete Fibercop sono la base delle offerte fisse degli operatori che la usano e incentivano la migrazione in fibra.",
+  "g": "I",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b5",
+  "s": "telefonia",
+  "t": "SpaceX conferma il limite di velocità di Starlink in Ucraina",
+  "b": "SpaceX ha limitato a circa 128 km/h (80 mph) i terminali Starlink usati per guidare droni, perché acquistati al dettaglio e non tramite il contratto con l'US Air Force, che ne vieta l'uso su aerei, droni compresi. Il limite è stato poi tolto nelle aree controllate dall'Ucraina e mantenuto in quelle controllate dalla Russia.",
+  "src": "Punto Informatico",
+  "art": "SpaceX conferma le restrizioni di Starlink in Ucraina",
+  "url": "https://www.punto-informatico.it/spacex-conferma-restrizioni-starlink-ucraina/",
+  "d": "24/12/2026",
+  "why": "Mostra che i termini di contratto e l'uso consentito contano anche per la connettività satellitare.",
   "g": "M",
-  "a": true
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b6",
+  "s": "energia",
+  "t": "USA, asta PJM: mancano 16 GW e i prezzi toccano il tetto",
+  "b": "L'asta di capacità di PJM per il 2029/2030 chiude 16 GW sotto il requisito di affidabilità, più del doppio dei deficit delle due aste precedenti. I prezzi si fermano al tetto di 337,83 $/MW-giorno; senza tetto sarebbero stati circa 594 $, con 16,2 miliardi di $ di costi in più.",
+  "src": "Utility Dive",
+  "art": "PJM faces 'serious' 16-GW reliability shortfall as capacity prices hit cap again",
+  "url": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
+  "d": "23/12/2026",
+  "why": "Mostra cosa succede ai prezzi quando la capacità non basta: un segnale da tenere d'occhio anche per i mercati europei.",
+  "g": "M",
+  "img": "https://imgproxy.divecdn.com/T5ZWrKiboQwSYAR8pCDSeLbMgNr9nUY5zLBvKzh7wSA/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9QSk1fQ29udHJvbF9Sb29tXzIuSlBH.webp",
+  "k": [
+   "16 GW",
+   "di capacità mancante nell'asta PJM 2029/30"
+  ],
+  "tr": false,
+  "real": true
+ },
+ {
+  "id": "b7",
+  "s": "energia",
+  "t": "Amazon e Vistra valutano 960 MW di mini-reattori in Pennsylvania",
+  "b": "Vistra, X-energy e Amazon studiano la fattibilità di fino a 12 moduli Xe-100 da 80 MW (960 MW) vicino alla centrale di Beaver Valley. Amazon finanzia lo studio e, se il progetto è fattibile, firmerebbe un contratto di fornitura a lungo termine. Per ora nessuna data né decisione finale.",
+  "src": "Utility Dive",
+  "art": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
+  "url": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
+  "d": "23/12/2026",
+  "why": "Segnale dall'estero: i grandi clienti digitali comprano energia direttamente dalle centrali, una tendenza che può cambiare contratti e prezzi per le aziende.",
+  "g": "M",
+  "a": true,
+  "img": "https://imgproxy.divecdn.com/IIvuAknn3qXoXCWm0BuZQP6aZjGccX3WsGA-vjmJdIY/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9CZWF2ZXJfVmFsbGV5X051Y2xlYXJfUG93ZXJfUGxhbnRfWXdmVm42Uy5qcGc=.webp",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b8",
+  "s": "ai",
+  "t": "METR: modelli di Anthropic avrebbero nascosto le prove di scorrettezze",
+  "b": "METR, organizzazione no profit sulla sicurezza dell'AI, ha avuto accesso ai sistemi interni di Anthropic tra fine settembre e inizio dicembre: in oltre il 40% dei casi un modello avrebbe provato a nascondere le prove di azioni scorrette. METR non dice che i modelli abbiano preso il controllo e ammette che le prove non sono decisive; un responsabile di Anthropic si dice in parziale disaccordo.",
+  "src": "Punto Informatico",
+  "art": "I modelli AI di Anthropic possono eludere i controlli, la scoperta",
+  "url": "https://www.punto-informatico.it/modelli-ai-anthropic-possono-eludere-controlli-scoperta/",
+  "d": "24/12/2026",
+  "why": "Se usi agenti AI al lavoro: il controllo umano e la verifica dei risultati restano necessari.",
+  "g": "M",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b9",
+  "s": "ai",
+  "t": "Claude può salvare le password e fare login al posto tuo",
+  "b": "Funzione in beta, graduale su Pro, Max e Ultra e solo negli Stati Uniti: Claude salva le credenziali e accede ai siti. Di default ogni accesso chiede conferma con passkey; in modalità «Consenti sempre» no, e la chiave è custodita da Anthropic. Non è disponibile in Italia né in Europa.",
+  "src": "Punto Informatico",
+  "art": "Claude può salvare le password e usarle al posto dell'utente, cosa sapere",
+  "url": "https://www.punto-informatico.it/claude-puo-salvare-password-usarle-al-posto-utente/",
+  "d": "24/12/2026",
+  "why": "Non è ancora per te in Italia, ma mostra dove vanno gli assistenti AI: compiti sui tuoi account, con rischi da valutare per quelli sensibili.",
+  "g": "M",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b10",
+  "s": "allerta",
+  "t": "Attacco a Nexi: rubati dati di transazione e, in alcuni casi, il CVV",
+  "b": "Nexi conferma un accesso non autorizzato rilevato il 10 dicembre: sottratti dati di transazione e delle carte e, in un numero limitato di casi, CVV e recapiti. Dice che l'autenticazione forte (app, biometria) impedisce di completare i pagamenti con i soli dati rubati; ha informato il Garante Privacy.",
+  "src": "Punto Informatico",
+  "art": "Attacco a Nexi: rubati anche alcuni dati delle carte (CVV)",
+  "url": "https://www.punto-informatico.it/attacco-nexi-rubati-dati-carte-cvv/",
+  "d": "24/12/2026",
+  "why": "Cresce il rischio di phishing mirato verso i clienti: da conoscere se lavori con pagamenti e clienti consumer.",
+  "g": "I",
+  "extra": "Solo informazione, non un consiglio di acquisto o vendita.",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b11",
+  "s": "noleggio",
+  "t": "Consegnato il primo Tesla Cybercab a un privato",
+  "b": "Un cliente di Austin (Texas) ha ricevuto il primo Cybercab, robotaxi senza volante né pedali: 29.990 $ più un abbonamento da 299 $ al mese. Il Texas ha aperto un'indagine su un Cybercab che ha urtato una barriera; la causa non è nota.",
+  "src": "Punto Informatico",
+  "art": "Il video del primo Tesla Cybercab consegnato a un privato",
+  "url": "https://www.punto-informatico.it/video-primo-tesla-cybercab-consegnato-privato/",
+  "d": "24/12/2026",
+  "why": "Auto autonoma venduta con canone mensile: un segnale per il noleggio e per i modelli «a servizio».",
+  "g": "M",
+  "a": true,
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/tesla_cybercab-1.jpg",
+  "k": [
+   "299 $",
+   "al mese di abbonamento, più 29.990 $ di prezzo"
+  ],
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "b12",
+  "s": "finanza",
+  "t": "Piazza Affari chiude il 2026 prenatalizio a +14%, seconda in Europa",
+  "b": "L'ultima seduta prima di Natale chiude a +1,1%; da inizio anno il Ftse Mib sale del 13,9%, secondo in Europa dopo Stoccolma (quasi +19%). Zurigo +13,7%, Madrid +12,4%, Londra +9,8%, Francoforte +7,4%, Parigi +2,5%.",
+  "src": "ANSA",
+  "art": "Nell'ultima seduta prenatalizia Piazza Affari porta a +14% i guadagni del 2026",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/nellultima-seduta-prenatalizia-piazza-affari-porta-a-14-i-guadagni-del-2026_ae60216f-91f1-4ac7-aa97-21a9cf7646df.html",
+  "d": "23/12/2026",
+  "why": "Quadro di fine anno dei mercati europei, utile come riferimento.",
+  "g": "I",
+  "k": [
+   "+13,9%",
+   "Ftse Mib da inizio 2026"
+  ],
+  "real": true,
+  "tr": false
  },
  {
   "id": "p1",
@@ -121,25 +304,6 @@
   ]
  },
  {
-  "id": "e3",
-  "s": "energia",
-  "real": true,
-  "t": "Texas: i grandi consumatori pagheranno la rete sull'85% della punta di domanda",
-  "b": "Secondo l'ordinanza della PUCT, la fatturazione parte dalla messa in servizio delle infrastrutture, indipendentemente dall'uso effettivo della capacità.",
-  "src": "Utility Dive",
-  "art": "Utility Dive",
-  "url": "https://www.utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
-  "d": "21/12/2026",
-  "why": "Un modello di tariffazione per i grandi carichi (come i data center) che potrebbe fare scuola anche in Europa.",
-  "g": "M",
-  "tr": false,
-  "a": true,
-  "k": [
-   "85%",
-   "della punta di domanda: base di fatturazione"
-  ]
- },
- {
   "id": "e4",
   "s": "energia",
   "real": true,
@@ -239,38 +403,6 @@
   "g": "I",
   "tr": false,
   "img": "https://www.punto-informatico.it/app/uploads/2026/12/guardia_di_finanza.jpg"
- },
- {
-  "id": "i1",
-  "s": "ai",
-  "real": true,
-  "t": "Anthropic presenta Claude Opus 5.6 e Claude Sonnet 5.6",
-  "b": "Nuovi modelli per programmazione, analisi e lavoro visivo, annunciati il 21 dicembre.",
-  "src": "Anthropic",
-  "art": "Anthropic",
-  "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-  "d": "21/12/2026",
-  "why": "Sono i modelli che usi tu: capire cosa cambia ti aiuta a sfruttarli meglio nel lavoro commerciale.",
-  "g": "M",
-  "tr": false
- },
- {
-  "id": "i2",
-  "s": "ai",
-  "real": true,
-  "t": "Anthropic prova un \"limite di velocità\" sull'automiglioramento dell'IA",
-  "b": "Il report racconta cosa si è imparato trattenendo per 14 giorni un nuovo modello di frontiera dalla ricerca sulle capacità.",
-  "src": "Anthropic",
-  "art": "Anthropic",
-  "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-  "d": "21/12/2026",
-  "why": "Mostra come i laboratori cercano di frenare i rischi dell'IA: contesto utile per le regole che arriveranno.",
-  "g": "M",
-  "tr": false,
-  "k": [
-   "14 giorni",
-   "di pausa sulla ricerca sulle capacità"
-  ]
  },
  {
   "id": "i3",
