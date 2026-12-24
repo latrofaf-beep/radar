@@ -306,12 +306,15 @@ html.sa .card,html.sa .card *{-webkit-touch-callout:none}
 header{pointer-events:none}
 header .chips,header .chips *,#count,#ver{pointer-events:auto}
 #ver{display:inline-block}
+
+.card .ls{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:700;letter-spacing:.3px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);margin-left:auto}
+.card .ls:active{transform:scale(.94)}
 </style>
 </head>
 <body>
 <div id="app" data-v="feed"><div id="bfade"></div>
  <header>
-  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v50</div></div><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v51</div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -449,7 +452,7 @@ function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.i
  </div>
  <div class="txt">${K?`<div class="stat"><b>${K[0]}</b><span>${K[1]}</span></div>`:""}
  <h2>${esc(n.t)}</h2><p class="body">${esc(n.b)}</p>
- <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.cr?`<span>·</span><span>Foto: ${esc(n.cr)}</span>`:""}${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}</div>
+ <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.cr?`<span>·</span><span>Foto: ${esc(n.cr)}</span>`:""}${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}${window.speechSynthesis?`<button class="ls" data-a="listen" data-id="${n.id}">▶ Ascolta</button>`:""}</div>
  <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}</div>
  </article>`}
 let io;function reveal(){const f=$("#feed");if(io)io.disconnect();const cs=[...f.querySelectorAll(".card")];if(!cs.length)return;cs.forEach(c=>c.classList.add("in"));
@@ -472,10 +475,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  if(a==="save"){const i=st.saved.indexOf(id);i<0?st.saved.push(id):st.saved.splice(i,1);toast(i<0?"Salvata nell'archivio":"Rimossa")}
  if(a==="up"||a==="down"){const v=a==="up"?1:-1;if(st.votes[id]===v){delete st.votes[id]}else{st.votes[id]=v;toast(v===1?"Ne vedrai di più così":"Ne vedrai meno così")}}
  if(a==="li"){openLi(items.find(n=>n.id===id));return}
+ if(a==="listen"){listen(items.find(n=>n.id===id),b);return}
  save();document.querySelectorAll(`[data-id="${id}"]`).forEach(x=>{const k=x.dataset.a;if(k==="up")x.classList.toggle("on",st.votes[id]===1);if(k==="down")x.classList.toggle("on",st.votes[id]===-1);if(k==="save"&&x.closest(".rail")){const on=st.saved.includes(id);x.classList.toggle("on",on);const s=x.querySelector("small");if(s)s.textContent=on?"Salvata":"Salva"}});renderSaved();renderPrefs()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#app").dataset.v=b.dataset.v;if(b.dataset.v==="feed"){window.__tone&&setTone(window.__tone)}else{document.documentElement.style.background="";document.body.style.background="";const mm=document.querySelector('meta[name="theme-color"]');if(mm)mm.content="#0b0d14"};$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none";__fit()});
 $("#q").oninput=renderSaved;
 $("#feed").addEventListener("click",e=>{const t=e.target.closest(".txt");if(t&&!e.target.closest("a,button"))t.classList.toggle("open")});
+
+/* Ascolta: lettura ad alta voce con la voce italiana del telefono */
+let lsBtn=null;
+function lsReset(){document.querySelectorAll(".ls").forEach(x=>x.textContent="▶ Ascolta");lsBtn=null}
+function lsText(n){const t=(n.full||n.b||"");return (n.t+". "+t+" Perché ti interessa: "+(n.why||"")).replace(/€\/MWh/g," euro al megawattora").replace(/€/g," euro").replace(/%/g," per cento").replace(/\$/g," dollari").replace(/\s+/g," ")}
+function listen(n,btn){const S=window.speechSynthesis;if(!S||!n)return;const same=lsBtn===btn;S.cancel();lsReset();if(same)return;
+ const parts=lsText(n).match(/[^.!?]+[.!?]*/g)||[lsText(n)];const chunks=[];let cur="";for(const p of parts){if((cur+p).length>180&&cur){chunks.push(cur);cur=p}else cur+=p}if(cur)chunks.push(cur);
+ const v=S.getVoices().filter(x=>/^it/i.test(x.lang));const voice=v.find(x=>/premium|enhanced|migliorata/i.test(x.name))||v[0];
+ lsBtn=btn;btn.textContent="■ Stop";
+ chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c.trim());u.lang="it-IT";if(voice)u.voice=voice;u.rate=1;if(i===chunks.length-1){u.onend=u.onerror=()=>{if(lsBtn===btn)lsReset()}}S.speak(u)})}
+document.getElementById("feed").addEventListener("scroll",()=>{if(lsBtn&&window.speechSynthesis){clearTimeout(window.__lst);window.__lst=setTimeout(()=>{const c=lsBtn&&lsBtn.closest(".card");if(!c)return;const f=document.getElementById("feed"),r=c.getBoundingClientRect(),fr=f.getBoundingClientRect();if(r.bottom<fr.top+fr.height*.3||r.top>fr.bottom-fr.height*.3){window.speechSynthesis.cancel();lsReset()}},250)}},{passive:true});
 /* LinkedIn */
 function openLi(n){const txt=`${n.t}\n\n${n.b}\n\nPerché conta per chi lavora nel nostro settore: ${n.why}\n\nFonte: ${n.art}${n.url?" – "+n.url:""}\n\nE voi cosa ne pensate?`;$("#liText").value=txt;
  const c=$("#liImg"),x=c.getContext("2d");const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#5b5bf0");g.addColorStop(1,"#ff5fa2");x.fillStyle=g;x.fillRect(0,0,1080,1080);
@@ -493,7 +508,7 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
  window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=59;document.documentElement.style.setProperty("--ext",ex+"px");{const F=pf.offsetHeight||ih;const stt=st||(F>ih+2?59:0);document.documentElement.style.setProperty("--stp",(sa?0:stt)+"px");document.documentElement.style.setProperty("--cx",(sa?35:Math.max(0,F-ih-stt))+"px");window.__dbg.F=F}{const hd=document.querySelector("header");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}{const fd=document.getElementById("feed");if(fd&&fd.clientHeight)document.documentElement.style.setProperty("--fh",fd.clientHeight+"px")}document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
  __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);try{const ro=new ResizeObserver(()=>__fit());ro.observe(document.querySelector("header"));ro.observe(document.getElementById("feed"))}catch(e){}if(sa)document.documentElement.classList.add("sa");else document.documentElement.classList.add("nsa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
 $('#ver').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v50").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v51").catch(()=>{});
 </script>
 <script>if(window.navigator.standalone||matchMedia("(display-mode:standalone)").matches)document.addEventListener("touchmove",function(e){if(!e.target.closest("#feed,.page,.txt.open,#chips,textarea,.sheet"))e.preventDefault()},{passive:false})</script>
 </body>
