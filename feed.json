@@ -1,5 +1,113 @@
 [
  {
+  "id": "n2501",
+  "s": "noleggio",
+  "t": "Noleggio a lungo termine: dal 1° gennaio iscrizione obbligatoria al PRA",
+  "b": "I contratti di 12 mesi o più firmati, prorogati o rinnovati dal 2027 vanno iscritti al PRA, al costo di 45,50 € ciascuno. Per il settore il conto stimato supera i 18 milioni di euro e arriva a circa 30 milioni a regime.",
+  "src": "Fleet Magazine",
+  "art": "Iscrizione obbligatoria al Pra: altra stangata per il mondo del Noleggio a Lungo Termine",
+  "url": "https://www.fleetmagazine.com/iscrizione-obbligatoria-al-pra-altra-stangata-per-il-mondo-del-noleggio-a-lungo-termine/",
+  "d": "24/12/2026",
+  "why": "Chiedi subito alle società di noleggio se ribaltano i 45,50 € sul cliente: va saputo prima di firmare i preventivi di gennaio.",
+  "g": "I",
+  "real": true,
+  "tr": false,
+  "k": [
+   "45,50 €",
+   "per ogni contratto da 12 mesi in su"
+  ]
+ },
+ {
+  "id": "n2502",
+  "s": "noleggio",
+  "t": "Tabelle ACI 2027: sale il fringe benefit delle auto aziendali",
+  "b": "Dal 1° gennaio valgono i nuovi costi chilometrici. Nell'esempio di PMI.it, su un'Audi A3 Sportback 1.5 TFSI il valore annuo passa da 4.197,75 a 4.451,25 €; restano le aliquote del 10% per le elettriche, 20% per le plug-in e 50% per le altre.",
+  "src": "PMI.it",
+  "art": "Tabelle ACI 2027 online, nuovi costi chilometrici e fringe benefit auto",
+  "url": "https://www.pmi.it/economia/lavoro/484397/tabelle-aci-costi-chilometrici-fringe-benefit.html",
+  "d": "24/12/2026",
+  "why": "È un argomento per proporre elettriche e plug-in alle aziende: il dipendente è tassato su una quota molto più bassa.",
+  "g": "I",
+  "real": true,
+  "tr": false,
+  "k": [
+   "4.451 €",
+   "fringe benefit annuo 2027, esempio Audi A3 1.5 TFSI"
+  ],
+  "extra": "Solo informazione: per il calcolo sul singolo caso serve il consulente del lavoro o il commercialista."
+ },
+ {
+  "id": "n2503",
+  "s": "noleggio",
+  "t": "Noleggio come welfare aziendale: la proposta in Parlamento",
+  "b": "Un ordine del giorno di tre deputati della Lega alla legge di Bilancio 2027 chiede di includere noleggio a lungo termine e leasing auto nel welfare aziendale agevolato. Non è una norma: serve un provvedimento del Governo, che oggi non c'è.",
+  "src": "Fleet Magazine",
+  "art": "Legge di Bilancio 2027: Lungo termine e leasing strumenti di welfare",
+  "url": "https://www.fleetmagazine.com/legge-di-bilancio-2027-lungo-termine-e-leasing-strumenti-di-welfare/",
+  "d": "24/12/2026",
+  "why": "Se passasse, aprirebbe il canale dei dipendenti attraverso le aziende clienti. Per ora non va promesso a nessuno.",
+  "g": "I",
+  "real": true,
+  "tr": false,
+  "img": "https://www.fleetmagazine.com/wp-content/uploads/2026/12/2026_auto-come-welfare.jpg"
+ },
+ {
+  "id": "n2504",
+  "s": "noleggio",
+  "t": "Auto in Europa a +7,3%, Italia indietro sulle ricaricabili",
+  "b": "A novembre l'Europa ha immatricolato 1.158.280 auto (+7,3%), l'Italia è cresciuta del 4,9%. Da noi elettriche e plug-in valgono il 17,9% del mercato da inizio anno, contro il 36,4% dell'area europea.",
+  "src": "Fleet Magazine",
+  "art": "Mercato auto Europa: immatricolazioni in crescita (+7,3%), Italia resta ultima per le auto alla spina",
+  "url": "https://www.fleetmagazine.com/mercato-auto-europa-immatricolazioni-novembre-2026/",
+  "d": "24/12/2026",
+  "why": "Le ricaricabili in Italia hanno ancora molto spazio: con il noleggio il cliente può provarle senza il rischio di svalutazione.",
+  "g": "M",
+  "real": true,
+  "tr": false,
+  "k": [
+   "17,9%",
+   "quota di ricaricabili in Italia · Europa 36,4%"
+  ]
+ },
+ {
+  "id": "n2506",
+  "s": "salute",
+  "t": "Influenza in salita: 835 mila infezioni respiratorie in una settimana",
+  "b": "Tra il 14 e il 20 dicembre l'ISS stima circa 834.667 infezioni respiratorie acute, cioè 14,7 ogni 1.000 assistiti contro 11,9 della settimana prima. Nei campioni raccolti sul territorio i virus influenzali sono al 28%, il Covid al 18,1%.",
+  "src": "ISS · RespiVirNet",
+  "art": "Rapporto RespiVirNet, settimana 2026-51",
+  "url": "https://www.epicentro.iss.it/sorveglianza-infezioni-respiratorie-acute/rapporto/rapporto.html",
+  "d": "25/12/2026",
+  "why": "A gennaio metti in conto qualche assenza in più tra colleghi e agenti: tieni un sostituto per gli appuntamenti importanti.",
+  "g": "I",
+  "real": true,
+  "tr": false,
+  "k": [
+   "14,7",
+   "casi ogni 1.000 assistiti · settimana prima 11,9"
+  ],
+  "extra": "Qualità della fonte: <b>sorveglianza epidemiologica nazionale</b> (stime ISS, non uno studio clinico)."
+ },
+ {
+  "id": "n2505",
+  "s": "idee",
+  "t": "Bando Brindisi: 15 milioni per le imprese, domande dal 19 gennaio",
+  "b": "Il Mimit finanzia progetti di riconversione e riqualificazione industriale nel Comune e nella Provincia di Brindisi. La gestione è affidata a Invitalia.",
+  "src": "MIMIT",
+  "art": "Imprese, dal Mimit 15 milioni di euro per il rilancio delle aree di crisi del Brindisino",
+  "url": "https://www.mimit.gov.it/it/notizie-stampa/imprese-dal-mimit-15-milioni-di-euro-per-il-rilancio-delle-aree-di-crisi-del-brindisino",
+  "d": "15/12/2026",
+  "why": "È in Puglia: può interessare aziende clienti che investono in zona. La soglia minima è alta, non è adatto a singoli agenti.",
+  "g": "I",
+  "real": true,
+  "tr": false,
+  "k": [
+   "15 mln €",
+   "domande dal 19/1 al 20/4/2027"
+  ],
+  "extra": "Chi può partecipare: imprese, cooperative, consorzi e reti da 3 a 6 imprese · Spesa minima: 1 milione di € (400 mila per ogni impresa in rete) · Scadenza: 20/04/2027 · Fonte ufficiale: Mimit.<br>Verifica requisiti e rendicontazione con il commercialista prima di candidarti."
+ },
+ {
   "id": "c1",
   "s": "energia",
   "t": "Comunità energetiche: il decreto semplifica l'accesso agli incentivi",
@@ -191,20 +299,6 @@
   "tr": false
  },
  {
-  "id": "b5",
-  "s": "telefonia",
-  "t": "SpaceX conferma il limite di velocità di Starlink in Ucraina",
-  "b": "SpaceX ha limitato a circa 128 km/h (80 mph) i terminali Starlink usati per guidare droni, perché acquistati al dettaglio e non tramite il contratto con l'US Air Force, che ne vieta l'uso su aerei, droni compresi. Il limite è stato poi tolto nelle aree controllate dall'Ucraina e mantenuto in quelle controllate dalla Russia.",
-  "src": "Punto Informatico",
-  "art": "SpaceX conferma le restrizioni di Starlink in Ucraina",
-  "url": "https://www.punto-informatico.it/spacex-conferma-restrizioni-starlink-ucraina/",
-  "d": "24/12/2026",
-  "why": "Mostra che i termini di contratto e l'uso consentito contano anche per la connettività satellitare.",
-  "g": "M",
-  "real": true,
-  "tr": false
- },
- {
   "id": "b6",
   "s": "energia",
   "t": "USA, asta PJM: mancano 16 GW e i prezzi toccano il tetto",
@@ -222,22 +316,6 @@
   ],
   "tr": false,
   "real": true
- },
- {
-  "id": "b7",
-  "s": "energia",
-  "t": "Amazon e Vistra valutano 960 MW di mini-reattori in Pennsylvania",
-  "b": "Vistra, X-energy e Amazon studiano la fattibilità di fino a 12 moduli Xe-100 da 80 MW (960 MW) vicino alla centrale di Beaver Valley. Amazon finanzia lo studio e, se il progetto è fattibile, firmerebbe un contratto di fornitura a lungo termine. Per ora nessuna data né decisione finale.",
-  "src": "Utility Dive",
-  "art": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
-  "url": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
-  "d": "23/12/2026",
-  "why": "Segnale dall'estero: i grandi clienti digitali comprano energia direttamente dalle centrali, una tendenza che può cambiare contratti e prezzi per le aziende.",
-  "g": "M",
-  "a": true,
-  "img": "https://imgproxy.divecdn.com/IIvuAknn3qXoXCWm0BuZQP6aZjGccX3WsGA-vjmJdIY/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9CZWF2ZXJfVmFsbGV5X051Y2xlYXJfUG93ZXJfUGxhbnRfWXdmVm42Uy5qcGc=.webp",
-  "real": true,
-  "tr": false
  },
  {
   "id": "b8",
@@ -364,56 +442,6 @@
   ]
  },
  {
-  "id": "e1",
-  "s": "energia",
-  "real": true,
-  "t": "Texas approva l'accordo nucleare Amazon-Vistra per il data center",
-  "b": "Le condizioni richiedono che il data center riduca il carico e che Vistra renda disponibile l'impianto alla rete ERCOT in caso di emergenza.",
-  "src": "Utility Dive",
-  "art": "Utility Dive",
-  "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
-  "d": "22/12/2026",
-  "why": "I grandi consumatori che si agganciano direttamente a una centrale stanno ridefinendo regole e prezzi dell'energia: un tema da seguire per i contratti business.",
-  "g": "M",
-  "tr": false
- },
- {
-  "id": "e2",
-  "s": "energia",
-  "real": true,
-  "t": "USA: la trasmissione pesa per il 20% sull'aumento dei prezzi dell'elettricità",
-  "b": "Secondo un report del Lawrence Berkeley National Laboratory, i costi delle attrezzature crescono più dell'inflazione e i progetti avviati dalle utility ricevono meno controllo regolatorio.",
-  "src": "Utility Dive",
-  "art": "Utility Dive",
-  "url": "https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/",
-  "d": "22/12/2026",
-  "why": "Mostra quanto i costi di rete incidano sulla bolletta: argomento utile quando spieghi ai clienti da dove arrivano i rincari.",
-  "g": "M",
-  "tr": false,
-  "k": [
-   "20%",
-   "dell'aumento dei prezzi al dettaglio, dalla trasmissione"
-  ]
- },
- {
-  "id": "e4",
-  "s": "energia",
-  "real": true,
-  "t": "Fotovoltaico: vexuvo vince le gare Fer X per 106 megawatt",
-  "b": "I progetti sono nelle province di Napoli, Modena, Nuoro e Rovigo.",
-  "src": "ANSA",
-  "art": "ANSA",
-  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/fotovoltaico-vexuvo-vince-gare-fer-x-per-106-megawatt_b4c7fb76-d466-439f-a0a0-3edd5ac3f872.html",
-  "d": "22/12/2026",
-  "why": "Mostra come le gare Fer X stanno assegnando nuova capacità rinnovabile in Italia.",
-  "g": "I",
-  "tr": false,
-  "k": [
-   "106 MW",
-   "vinti alle gare Fer X"
-  ]
- },
- {
   "id": "f5",
   "s": "finanza",
   "real": true,
@@ -430,7 +458,7 @@
  },
  {
   "id": "i3",
-  "s": "ai",
+  "s": "imparare",
   "real": true,
   "t": "OpenAI lancia ChatGPT for Marketing per campagne fedeli al brand",
   "b": "OpenAI presenta un plugin che aiuta a creare campagne, brief e contenuti in linea con il brand.",
@@ -455,20 +483,6 @@
   "d": "22/12/2026",
   "why": "Se usi un password manager, non cliccare mai link in email di sicurezza: apri sempre l'app direttamente.",
   "g": "I",
-  "tr": false
- },
- {
-  "id": "l2",
-  "s": "allerta",
-  "real": true,
-  "t": "Coinbase conferma il furto di dati tramite un fornitore esterno",
-  "b": "Dopo un accesso ai sistemi di AU10TIX sono stati rubati dati di alcuni clienti Coinbase usati per la verifica dell'identità. Solo informazione, non un consiglio finanziario.",
-  "src": "Punto Informatico",
-  "art": "Punto Informatico",
-  "url": "https://www.punto-informatico.it/fintech/criptovalute/coinbase-conferma-furto-dati-provider-esterno/",
-  "d": "22/12/2026",
-  "why": "Ricorda il rischio dei fornitori esterni: vale anche per i dati dei tuoi clienti.",
-  "g": "M",
   "tr": false
  }
 ]

@@ -385,7 +385,8 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 function theme(){const t=st.theme||"dark";document.documentElement.dataset.t=t}
 function score(n){let v=0;for(const [id,x] of Object.entries(st.votes)){const o=items.find(i=>i.id===id);if(o&&o.s===n.s)v+=x}return v}
 function dv(n){const m=/(\d+)\/(\d+)\/(\d+)/.exec(n.d||"");return m?+m[3]*10000+ +m[2]*100+ +m[1]:0}
-function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);return l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real)||dv(b)-dv(a))}
+function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real)||dv(b)-dv(a));if(cur!=="all")return l;/* mescola le sezioni: a parità di voti e data non mette due schede della stessa sezione di fila */const o=[];while(l.length){const p=o.length?o[o.length-1].s:"",f=l[0];let i=l.findIndex(n=>n.s!==p&&st.votes[n.id]===st.votes[f.id]&&score(n)===score(f)&&n.real===f.real&&dv(n)===dv(f));o.push(l.splice(i<0?0:i,1)[0])}return o}
+function fresh(){const m=items.filter(n=>n.real).sort((a,b)=>dv(b)-dv(a))[0];if(!m)return;const t=new Date(),y=new Date(t-864e5),k=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),v=dv(m);$("#ver").textContent="v52 · ultima notizia: "+(v>=k(t)?"oggi":v===k(y)?"ieri":m.d.slice(0,5)+" · in ritardo")}
 const SHORT={ai:"IA"};
 const PAL={"energia":["#ff8a1f","#ff3d68"],"telefonia":["#2f80ff","#8a5cff"],"noleggio":["#16d3a1","#0a8fb3"],"ai":["#6a6bff","#c06cff"],"imparare":["#ffb347","#ff5f8f"],"salute":["#3ddc97","#16a6b6"],"idee":["#ffc247","#ff7a3d"],"leader":["#8b6bff","#4b2bd0"],"finanza":["#27d17f","#0c9d6a"],"allerta":["#ff4d5a","#b3122b"]};
 function tone(s){const p=(PAL[s]||["#5b5bf0"])[0],m=[1,3,5].map(k=>parseInt(p.substr(k,2),16)),d=[10,12,26];return "#"+m.map((v,k)=>Math.round(v*.38+d[k]*.62).toString(16).padStart(2,"0")).join("")}
@@ -466,7 +467,7 @@ function renderPrefs(){const tot=Object.values(st.votes).length;
  $("#prefs").innerHTML=`<h1>Profilo</h1>
  <div class="set"><b>Aspetto</b>Chiaro o scuro (di partenza: scuro).<br><button onclick="tg('light')">Chiaro</button> <button onclick="tg('dark')">Scuro</button></div>
  <div class="set"><b>Cosa hai insegnato al feed (${tot} voti)</b>${rows}<small style="color:var(--mute)">“Mi interessa” fa salire la sezione, “Non mi interessa” la fa scendere.</small></div>
- <div class="set"><b>Come funziona</b>Le schede con il bollino “Anteprima” mostrano solo come sarà la sezione; le altre sono notizie vere, lette alla fonte. Ogni mattina alle 6:23 Radar si aggiorna con notizie nuove, tradotte in italiano; la fonte è sempre indicata con il link all'originale.</div>
+ <div class="set"><b>Come funziona</b>Tutte le schede sono notizie vere, lette alla fonte e tradotte in italiano, con il link all'originale. Una sezione senza notizie valide resta vuota. Sotto il titolo vedi quanto è recente l'ultima notizia: se leggi “in ritardo”, l'aggiornamento del mattino non ha portato novità.</div>
  <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• Le traduzioni sono fatte da Claude: per cifre e dati controlla sempre l'originale.<br>• Le notifiche non sono ancora attive.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
  <div class="set"><button onclick="if(confirm('Cancellare salvati e voti?')){st={saved:[],votes:{},theme:st.theme};save();renderAll()}">Azzera dati</button></div>`}
 function tg(t){st.theme=t;save();theme()}
@@ -501,7 +502,7 @@ function closeLi(){$("#li").classList.remove("on")}
 $("#liCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#liText").value);toast("Testo copiato")}catch(e){$("#liText").select();toast("Tieni premuto e scegli Copia")}};
 $("#liImgCopy").onclick=()=>$("#liImg").toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);toast("Immagine copiata")}catch(e){toast("Tieni premuta l'immagine → Salva in Foto")}});
 /* notizie del giorno, se la pipeline è attiva */
-fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){const have=new Set(j.map(n=>n.s));items=j.concat(NEWS.filter(n=>!n.real&&!have.has(n.s)));renderAll()}}).catch(()=>{});
+fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){items=j;fresh();renderAll()}}).catch(()=>{});
 
 (function(){const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none";document.body.appendChild(pr);const pf=document.createElement("div");pf.style.cssText="position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none";document.body.appendChild(pf);
  const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
