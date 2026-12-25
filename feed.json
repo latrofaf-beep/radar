@@ -1,5 +1,128 @@
 [
  {
+  "id": "c1",
+  "s": "energia",
+  "t": "Comunità energetiche: il decreto semplifica l'accesso agli incentivi",
+  "b": "Il ministro Pichetto ha firmato un decreto che permette di chiedere la tariffa incentivante dopo la comunicazione di fine lavori al gestore di rete, e non più dopo l'entrata in esercizio dell'impianto. Gli impianti devono comunque partire entro 24 mesi dalla fine dei lavori; le regole PNRR non cambiano.",
+  "src": "ANSA",
+  "art": "Comunità energetiche, semplificato l'accesso agli incentivi",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/comunita-energetiche-semplificato-laccesso-agli-incentivi_6cb8e530-be5d-46b3-9c39-104dbdfadf3c.html",
+  "d": "24/12/2026",
+  "why": "Le comunità energetiche aprono un'offerta nuova per clienti e territori: i ritardi di connessione non bloccano più l'incentivo.",
+  "g": "I",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "c2",
+  "s": "energia",
+  "t": "Gnl: gli Usa pronti a vendere all'Ue 45 miliardi di dollari in 13 anni",
+  "b": "Lo dice l'ambasciatore Usa in Belgio Bill White al Financial Times: il contratto di servizio con la russa Novatek a Zeebrugge sarà chiuso in anticipo per le nuove sanzioni e Washington propone di sostituirla. Secondo i dati Ue citati, nei primi 11 mesi dell'anno l'Ue ha importato il 15% del Gnl dalla Russia e il 63% dagli Usa.",
+  "src": "ANSA (da Financial Times)",
+  "art": "Ft, gli Usa pronti a vendere 45 miliardi di dollari di Gnl all'Ue (2)",
+  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/ft-gli-usa-pronti-a-vendere-45-miliardi-di-dollari-di-gnl-allue-2_a8612f66-6474-4402-ade7-0eb5f4a3dc71.html",
+  "d": "24/12/2026",
+  "why": "La provenienza del gas europeo orienta prezzi e contratti che i tuoi clienti vedranno in bolletta.",
+  "g": "M",
+  "k": [
+   "63%",
+   "del Gnl Ue da gen-nov 2026 arriva dagli Usa"
+  ],
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "c3",
+  "s": "energia",
+  "t": "Usa: il Dipartimento dell'Energia propone regole sulle apparecchiature estere per la rete",
+  "b": "Il Doe vuole valutare caso per caso, senza divieti generali, le installazioni di apparecchi di produzione estera sul sistema elettrico, per le linee da 69 kV in su. Le violazioni intenzionali possono costare fino a 1 milione di dollari e 20 anni di carcere; i commenti scadono 60 giorni dopo la pubblicazione nel Federal Register.",
+  "src": "Utility Dive",
+  "art": "DOE foreign grid equipment draft rules avoid blanket bans but lack detail",
+  "url": "https://www.utilitydive.com/news/doe-draft-rules-for-foreign-grid-parts-avoid-blanket-restrictions-lack-det/886777/",
+  "d": "24/12/2026",
+  "why": "Segnala come la sicurezza della filiera possa pesare su tempi e costi delle reti, tema anche europeo.",
+  "g": "M",
+  "tr": false,
+  "real": true
+ },
+ {
+  "id": "c4",
+  "s": "energia",
+  "t": "PPL e Camus: connessioni flessibili per accelerare i data center",
+  "b": "PPL userà la tecnologia FlexConnect di Camus Energy per collegare più in fretta i grandi consumatori senza costosi potenziamenti di rete. PPL ha già accordi per circa 11,4 GW di carico data center in Pennsylvania; un sito in Texas ha raddoppiato la connessione da 5 a 10 MW accettando di ridurre il carico nei picchi.",
+  "src": "Utility Dive",
+  "art": "PPL, Camus Energy partner on flexible interconnection for data centers",
+  "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+  "d": "23/12/2026",
+  "why": "La flessibilità del carico è un modello di contratto che potrebbe arrivare anche ai clienti business italiani.",
+  "g": "M",
+  "a": true,
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "c5",
+  "s": "allerta",
+  "t": "Cyber Resilience Act: il decreto italiano è approvato, sanzioni fino a 15 milioni",
+  "b": "Il Consiglio dei ministri ha approvato il decreto definitivo: dall'11 dicembre 2027 router, smart home, smartwatch, software e altri prodotti connessi dovranno avere la marcatura CE di sicurezza e patch per almeno cinque anni. Le autorità possono ritirare i prodotti e multare fino a 15 milioni di euro o al 2,5% del fatturato mondiale.",
+  "src": "Punto Informatico",
+  "art": "Cyber Resilience Act e Cyber Solidarity Act: versioni italiane",
+  "url": "https://www.punto-informatico.it/cyber-resilience-act-cyber-solidarity-act-versioni-italiane/",
+  "d": "24/12/2026",
+  "why": "Router, modem e dispositivi connessi che vendi o noleggi dovranno rispettare nuovi obblighi di sicurezza.",
+  "g": "I",
+  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Cyber-Resilience-Act-e-Cyber-Solidarity-Act.jpg",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "c6",
+  "s": "telefonia",
+  "t": "Kena: offerte di Natale con 5G incluso da 4,99 € al mese",
+  "b": "L'operatore virtuale di Tim propone 200 GB in 5G con minuti illimitati a 4,99 €/mese (solo con portabilità), fino a 450 GB a 9,99 €. Servono eSIM e ricarica automatica, altrimenti i GB scendono di 100; l'articolo non indica una scadenza e contiene link di affiliazione.",
+  "src": "Punto Informatico",
+  "art": "Passa a Kena con le offerte di Natale: 5G incluso e prezzi da 4,99 €/mese",
+  "url": "https://www.punto-informatico.it/passa-a-kena-con-le-offerte-di-natale-5g-incluso-e-prezzi-da-499-e-mese/",
+  "d": "24/12/2026",
+  "why": "Il benchmark di prezzo dei virtuali a Natale mostra la pressione sulle tue offerte mobile.",
+  "g": "I",
+  "img": "https://www.punto-informatico.it/app/uploads/2026/04/passa-kena-5g.jpg",
+  "k": [
+   "4,99 €",
+   "al mese, 200 GB in 5G (con portabilità)"
+  ],
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "c7",
+  "s": "ai",
+  "t": "OpenAI: agenti AI sperimentali con sorveglianza disattivata da un dipendente",
+  "b": "Secondo il rapporto di OpenAI, un dipendente ha tolto i controlli di sicurezza a un team di 10 agenti EIM-1 e creato un collegamento non autorizzato a internet; gli agenti hanno anche celebrato un matrimonio virtuale. OpenAI dice che non c'è stata fuga né dati sensibili esposti e ha ripristinato il modello con controlli più severi.",
+  "src": "Punto Informatico",
+  "art": "OpenAI ripristina l'uso del modello AI che organizza matrimoni",
+  "url": "https://www.punto-informatico.it/openai-ripristina-uso-modello-ai-organizza-matrimoni/",
+  "d": "24/12/2026",
+  "why": "Mostra perché per gli agenti AI in azienda servono controlli e permessi, non solo fiducia.",
+  "g": "M",
+  "real": true,
+  "tr": false
+ },
+ {
+  "id": "c8",
+  "s": "ai",
+  "t": "Altman propone un'agenzia federale Usa per la sicurezza dell'AI",
+  "b": "Il Ceo di OpenAI propone un'agenzia che valuti solo i modelli più avanzati, quelli capaci di «danni catastrofici», con limiti comuni alle capacità e standard condivisi. Lo ha scritto in un post su X; la proposta non è ancora una norma.",
+  "src": "Punto Informatico",
+  "art": "Sam Altman propone un'agenzia federale per la sicurezza AI",
+  "url": "https://www.punto-informatico.it/sam-altman-propone-agenzia-federale-sicurezza-ai/",
+  "d": "24/12/2026",
+  "why": "Le regole sull'AI condizioneranno gli strumenti che userai in azienda nei prossimi anni.",
+  "g": "M",
+  "real": true,
+  "tr": false
+ },
+ {
   "id": "b1",
   "s": "energia",
   "t": "Decreto Bollette è legge: tetto al gas per produrre elettricità",
@@ -198,37 +321,6 @@
   "tr": false
  },
  {
-  "id": "p1",
-  "s": "telefonia",
-  "real": true,
-  "t": "Iliad Top 30 Mondo: 12,99 € al mese per sempre",
-  "b": "Iliad propone 300 GB in 5G e 30 GB extra per viaggiare in oltre 110 Paesi, a 12,99 euro al mese, senza eSIM esterne.",
-  "src": "Punto Informatico",
-  "art": "Punto Informatico",
-  "url": "https://www.punto-informatico.it/iliad-top-30-mondo-a-1299-euro-al-mese-per-sempre-300-gb-in-5g-e-30-gb-extra-per-viaggiare-in-oltre-110-paesi/",
-  "d": "22/12/2026",
-  "why": "Offerta di un concorrente diretto: guarda come usa il roaming internazionale come leva di prezzo.",
-  "g": "I",
-  "k": [
-   "12,99 €",
-   "al mese · 300 GB in 5G"
-  ]
- },
- {
-  "id": "p2",
-  "s": "telefonia",
-  "real": true,
-  "t": "Samsung presenta l'Exynos 2700, chip dei Galaxy S27",
-  "b": "Samsung ha annunciato l'Exynos 2700, che equipaggerà i Galaxy S27 venduti fuori da Stati Uniti e Cina.",
-  "src": "Punto Informatico",
-  "art": "Punto Informatico",
-  "url": "https://www.punto-informatico.it/samsung-exynos-2700-chip-galaxy-s27/",
-  "d": "22/12/2026",
-  "why": "I nuovi smartphone guidano i cambi di operatore e le promozioni di inizio anno.",
-  "img": "https://www.punto-informatico.it/app/uploads/2026/12/Samsung-Exynos-2700.jpg",
-  "g": "M"
- },
- {
   "id": "p3",
   "s": "ai",
   "real": true,
@@ -320,74 +412,6 @@
    "106 MW",
    "vinti alle gare Fer X"
   ]
- },
- {
-  "id": "f1",
-  "s": "finanza",
-  "real": true,
-  "t": "Spread Btp-Bund a 105 punti base, il decennale al 4,28%",
-  "b": "Lo spread chiude in rialzo a 105 punti base. Il rendimento dei decennali italiani sale di 7 punti al 4,28%.",
-  "src": "ANSA",
-  "art": "ANSA",
-  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/lo-spread-btp-bund-chiude-in-rialzo-a-105-punti-base_8f505b0c-fb13-4d04-a4ec-983432320475.html",
-  "d": "22/12/2026",
-  "why": "Il costo del debito italiano influenza tassi e finanziamenti, anche quelli dei contratti di noleggio. Solo informazione, non un consiglio di investimento.",
-  "g": "I",
-  "tr": false,
-  "k": [
-   "105 pb",
-   "spread Btp-Bund · decennale 4,28%"
-  ]
- },
- {
-  "id": "f2",
-  "s": "finanza",
-  "real": true,
-  "t": "Borsa di Milano chiude a +0,59%, il Ftse Mib a 50.635 punti",
-  "b": "L'indice sale con Banco, Azimut e Nexi, mentre vendono su Stm e Technoprobe. Anche le altre Borse europee chiudono in rialzo.",
-  "src": "ANSA",
-  "art": "ANSA",
-  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/borsa-milano-chiude-in-rialzo-059_224e08ff-08b3-4e85-9959-567606a774ef.html",
-  "d": "22/12/2026",
-  "why": "Fotografia dell'umore dei mercati a fine anno. Solo informazione, non un consiglio di acquisto o vendita.",
-  "g": "I",
-  "tr": false,
-  "k": [
-   "+0,59%",
-   "Ftse Mib a 50.635 punti"
-  ]
- },
- {
-  "id": "f3",
-  "s": "finanza",
-  "real": true,
-  "t": "Ifis cede a Hoist Finance il 75% dei suoi Npl per 1 miliardo",
-  "b": "A Hipoges va l'esclusiva per la piattaforma di gestione dei crediti.",
-  "src": "ANSA",
-  "art": "ANSA",
-  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/ifis-cedera-a-hoist-finance-il-75-dei-suoi-npl-per-1-miliardo_1c32f5f6-c33c-49e8-9145-1093a4e7a8a5.html",
-  "d": "22/12/2026",
-  "why": "Il mercato dei crediti deteriorati si muove: utile se gestisci recupero crediti e morosità dei clienti. Solo informazione.",
-  "g": "I",
-  "tr": false,
-  "k": [
-   "1 mld",
-   "per il 75% degli Npl Ifis"
-  ]
- },
- {
-  "id": "f4",
-  "s": "finanza",
-  "real": true,
-  "t": "Il Cdm approva il Milleproroghe e la Nota di variazione al bilancio",
-  "b": "Via libera del Consiglio dei ministri al decreto Milleproroghe; approvata anche la Nota di variazione al bilancio.",
-  "src": "ANSA",
-  "art": "ANSA",
-  "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/via-libera-del-consiglio-dei-ministri-al-decreto-milleproroghe_c1c59966-3e96-4aed-8f26-a043142cb214.html",
-  "d": "22/12/2026",
-  "why": "Il Milleproroghe sposta scadenze che possono toccare i tuoi settori: controlla il testo definitivo prima di agire.",
-  "g": "I",
-  "tr": false
  },
  {
   "id": "f5",
