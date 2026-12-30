@@ -309,12 +309,53 @@ header .chips,header .chips *,#count,#ver{pointer-events:auto}
 
 .card .ls{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:700;letter-spacing:.3px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);margin-left:auto}
 .card .ls:active{transform:scale(.94)}
+
+/* ===== v52 SEMPLICE: una sola cosa alla volta, testo grande, pulsanti con parola ===== */
+html body #app .mesh,html body #app .scrim,html body #app #bfade,html body #app #prog,html body #app .stat,html body #app .rail,html body #app #count,html body #app #ver{display:none!important}
+html body #app header .brand{align-items:center;padding:0 16px 8px;gap:8px}
+html body #app header .brand b{font-size:28px!important}
+html body #app header .date{white-space:nowrap;font-size:11px;margin-top:3px;letter-spacing:.8px}
+html body #app header nav{position:static!important;display:flex!important;flex-direction:row!important;gap:4px!important;margin:0!important;padding:0!important;width:auto;background:none!important;border:0!important;box-shadow:none!important;pointer-events:auto}
+html body #app header nav button{flex:none;width:auto;height:38px;min-width:0;padding:0 12px;border-radius:99px;font-size:15px;font-weight:700;color:rgba(255,255,255,.78);background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;align-items:center;justify-content:center}
+html body #app header nav button svg{display:none}
+html body #app header nav button.on{background:#fff;color:#111}
+html body #app:not([data-v="feed"]) header nav button{color:var(--mute)}
+html body #app:not([data-v="feed"]) header nav button.on{background:var(--ink);color:var(--bg)}
+html body #app header .chips{gap:8px;padding:2px 16px 8px}
+html body #app header .chip{height:42px;padding:0 16px!important;border-radius:99px;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.14)!important;box-shadow:none}
+html body #app header .chip .ci,html body #app header .chip .cn{display:none}
+html body #app header .chip.on{background:#fff!important;color:#111;box-shadow:none}
+html body #app .card{display:flex!important;flex-direction:column;padding:calc(var(--hh,150px) + 10px) 22px 0!important;background:linear-gradient(180deg,var(--ct) 0,var(--ct) 35%,color-mix(in srgb,var(--ct) 62%,#000) 100%)!important}
+html body #app .card .top{position:static!important;flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px;font-size:14px;font-weight:700;color:rgba(255,255,255,.8)}
+html body #app .card .top .pill{background:none;border:0;padding:0;font-size:14px;letter-spacing:.6px;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
+html body #app .card .top .pill.gold{background:#ffd24a;color:#3a2a00;padding:3px 9px;border-radius:99px;font-size:12px}
+html body #app .card .top .cnt{margin-left:auto;font-size:13px;font-weight:600;opacity:.75}
+html body #app .card .txt{position:static!important;flex:1;min-height:0;overflow-y:auto!important;max-height:none!important;padding:0 0 12px!important;-webkit-overflow-scrolling:touch}
+html body #app .card h2{font-size:clamp(26px,7.4vw,32px)!important;line-height:1.14!important;margin:0 0 14px!important;display:block;-webkit-line-clamp:unset;text-shadow:none}
+html body #app .card .body{font-size:clamp(18px,5vw,21px)!important;line-height:1.5!important;color:#fff!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;margin:0 0 14px!important;opacity:.95!important}
+html body #app .card .src{font-size:14px;color:rgba(255,255,255,.75)!important;margin-bottom:14px}
+html body #app .card .why{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.25)!important;border-radius:0!important;padding:12px 0 0!important;font-size:16px;line-height:1.45;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #app .card .why b{font-size:12px;margin-bottom:4px}
+html body #app .card .extra{font-size:15px}
+.abar{flex:none;display:flex;gap:8px;padding:10px 0 calc(var(--cx,0px) + 14px);border-top:1px solid rgba(255,255,255,.16)}
+.abar>*{flex:1;min-width:0;height:54px;padding:0 4px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.abar>*:active{transform:scale(.96)}
+.abar>.ls{flex:1.35;margin:0;border:0;border-radius:16px;padding:0;background:#fff;color:#111;font-size:16px;letter-spacing:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.abar>.on{background:#ffd24a;color:#3a2a00}
+html body #app .page{padding:calc(var(--hh,90px) + 10px) 18px calc(var(--cx,0px) + 30px)!important}
+.page h1{font-size:30px}
+.row h3{font-size:19px}.row p{font-size:15px}.row .acts button,.row .acts a{padding:14px 4px;font-size:15px}
+.set{font-size:16px}.set button{padding:13px 16px;font-size:15px}
+.mb{display:flex;align-items:center;width:100%;min-height:58px;padding:0 16px;margin:8px 0 0;border-radius:16px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;text-align:left}
+.mb.on{background:var(--acc);color:#fff}
+#more small{margin:0 0 6px}
+#prefs .set div[style]{font-size:16px!important;padding:3px 0}
 </style>
 </head>
 <body>
 <div id="app" data-v="feed"><div id="bfade"></div>
  <header>
-  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v51</div></div><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v52</div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -324,11 +365,19 @@ header .chips,header .chips *,#count,#ver{pointer-events:auto}
   <section class="view page" id="prefs"></section>
  </main>
  <nav>
-  <button data-v="feed" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Per te</button>
+  <button data-v="feed" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Notizie</button>
   <button data-v="saved"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/></svg>Archivio</button>
   <button data-v="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>Profilo</button>
  </nav>
 </div>
+<div class="sheet" id="more"><div>
+ <b id="moreT" style="font-size:18px;line-height:1.25;display:block"></b>
+ <button class="mb" data-a="up" id="mUp">Mi interessa: più notizie così</button>
+ <button class="mb" data-a="down" id="mDown">Non mi interessa: meno notizie così</button>
+ <a class="mb" id="mWa" href="#" target="_blank" rel="noopener">Manda su WhatsApp</a>
+ <button class="mb" data-a="li" id="mLi">Crea post LinkedIn</button>
+ <button class="mb" data-a="closemore" style="justify-content:center;background:var(--ink);color:var(--bg)">Chiudi</button>
+</div></div>
 <div class="sheet" id="li"><div>
  <b style="font-size:18px">Post LinkedIn</b>
  <small>Bozza da rivedere: leggila e adattala prima di pubblicare. Niente viene pubblicato in automatico.</small>
@@ -385,8 +434,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 function theme(){const t=st.theme||"dark";document.documentElement.dataset.t=t}
 function score(n){let v=0;for(const [id,x] of Object.entries(st.votes)){const o=items.find(i=>i.id===id);if(o&&o.s===n.s)v+=x}return v}
 function dv(n){const m=/(\d+)\/(\d+)\/(\d+)/.exec(n.d||"");return m?+m[3]*10000+ +m[2]*100+ +m[1]:0}
-function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real)||dv(b)-dv(a));if(cur!=="all")return l;/* mescola le sezioni: a parità di voti e data non mette due schede della stessa sezione di fila */const o=[];while(l.length){const p=o.length?o[o.length-1].s:"",f=l[0];let i=l.findIndex(n=>n.s!==p&&st.votes[n.id]===st.votes[f.id]&&score(n)===score(f)&&n.real===f.real&&dv(n)===dv(f));o.push(l.splice(i<0?0:i,1)[0])}return o}
-function fresh(){const m=items.filter(n=>n.real).sort((a,b)=>dv(b)-dv(a))[0];if(!m)return;const t=new Date(),y=new Date(t-864e5),k=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),v=dv(m);$("#ver").textContent="v52 · ultima notizia: "+(v>=k(t)?"oggi":v===k(y)?"ieri":m.d.slice(0,5)+" · in ritardo")}
+function ordered(){const l=cur==="all"?items.slice():items.filter(i=>i.s===cur);return l.sort((a,b)=>(st.votes[a.id]===-1)-(st.votes[b.id]===-1)||score(b)-score(a)||(b.real-a.real)||dv(b)-dv(a))}
 const SHORT={ai:"IA"};
 const PAL={"energia":["#ff8a1f","#ff3d68"],"telefonia":["#2f80ff","#8a5cff"],"noleggio":["#16d3a1","#0a8fb3"],"ai":["#6a6bff","#c06cff"],"imparare":["#ffb347","#ff5f8f"],"salute":["#3ddc97","#16a6b6"],"idee":["#ffc247","#ff7a3d"],"leader":["#8b6bff","#4b2bd0"],"finanza":["#27d17f","#0c9d6a"],"allerta":["#ff4d5a","#b3122b"]};
 function tone(s){const p=(PAL[s]||["#5b5bf0"])[0],m=[1,3,5].map(k=>parseInt(p.substr(k,2),16)),d=[10,12,26];return "#"+m.map((v,k)=>Math.round(v*.38+d[k]*.62).toString(16).padStart(2,"0")).join("")}
@@ -438,28 +486,19 @@ function scene(n){const h=hs(n.id),o=h%36-18,S='stroke="#fff" fill="none" stroke
 function art(n){const P={"energia": ["#ff8a1f", "#ff3d68", "#2a1250"], "telefonia": ["#2f80ff", "#8a5cff", "#0a1747"], "noleggio": ["#16d3a1", "#0a8fb3", "#052a33"], "ai": ["#6a6bff", "#c06cff", "#10103a"], "imparare": ["#ffb347", "#ff5f8f", "#34172a"], "salute": ["#3ddc97", "#16a6b6", "#052d26"], "idee": ["#ffc247", "#ff7a3d", "#35190a"], "leader": ["#8b6bff", "#4b2bd0", "#140a38"], "finanza": ["#27d17f", "#0c9d6a", "#04271c"], "allerta": ["#ff4d5a", "#b3122b", "#2a060c"]};const [a,b,c]=P[n.s]||P.ai;
  const glyph=`<svg class="gl" viewBox="0 0 88 88">${G[n.s]||""}</svg>`;
  return `<div class="mesh" style="--c1:${a};--c2:${b};--c3:${c}"><i class="b1"></i><i class="b2"></i>${scene(n)}${n.img?`<img src="${n.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`}
-function card(n){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id],K=KEY[n.id]||n.k,g=n.g||GEO[n.id];
+function card(n,ix,arr){const S=SECTIONS[n.s],sv=st.saved.includes(n.id),v=st.votes[n.id],K=KEY[n.id]||n.k,g=n.g||GEO[n.id];
  const I={up:'<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.4 2.6 3.2L13 9h5.4a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7"/></svg>',down:'<svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.4 2.6 3.2L13 9h5.4a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7"/></svg>',save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.8z"/></svg>',out:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>'};
- return `<article class="card" data-tone="${tone(n.s)}" style="--a:${S.c}">
- ${art(n)}<div class="scrim"></div>
- <div class="top"><span class="pill">${S.n}</span>${g?`<span class="pill">${g==="I"?"🇮🇹 Italia":"🌍 Mondo"}</span>`:""}${(n.a||n.id==="n5")?`<span class="pill gold">Anticipazione</span>`:""}${n.real?"":`<span class="pill gold">Anteprima</span>`}</div>
- <div class="rail">
-  <button aria-label="Mi interessa" data-a="up" data-id="${n.id}" class="${v===1?"on":""}">${I.up}<small>Mi interessa</small></button>
-  <button aria-label="Non mi interessa" data-a="down" data-id="${n.id}" class="${v===-1?"on":""}">${I.down}<small>No</small></button>
-  <button aria-label="Salva" data-a="save" data-id="${n.id}" class="${sv?"on":""}">${I.save}<small>${sv?"Salvata":"Salva"}</small></button>
-  ${n.url?`<a aria-label="WhatsApp" href="${wa(n)}" target="_blank" rel="noopener">${I.wa}<small>WhatsApp</small></a>`:""}
-  <button aria-label="Post LinkedIn" data-a="li" data-id="${n.id}"><b>in</b><small>Post</small></button>
-  ${n.url?`<a aria-label="Leggi l'originale" href="${n.url}" target="_blank" rel="noopener">${I.out}<small>Originale</small></a>`:""}
- </div>
- <div class="txt">${K?`<div class="stat"><b>${K[0]}</b><span>${K[1]}</span></div>`:""}
- <h2>${esc(n.t)}</h2><p class="body">${esc(n.b)}</p>
- <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.cr?`<span>·</span><span>Foto: ${esc(n.cr)}</span>`:""}${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}${window.speechSynthesis?`<button class="ls" data-a="listen" data-id="${n.id}">▶ Ascolta</button>`:""}</div>
+ return `<article class="card" data-tone="${tone(n.s)}" style="--a:${S.c};--ct:${tone(n.s)}">
+ <div class="top"><span class="pill">${S.n}</span>${g?`<span class="pill">${g==="I"?"🇮🇹 Italia":"🌍 Mondo"}</span>`:""}${(n.a||n.id==="n5")?`<span class="pill gold">Anticipazione</span>`:""}${n.real?"":`<span class="pill gold">Anteprima</span>`}${arr?`<span class="cnt">${ix+1} di ${arr.length}</span>`:""}</div>
+ <div class="txt"><h2>${esc(n.t)}</h2><p class="body">${esc(n.b)}</p>
+ <div class="src">${n.url?`<span>dal <b>${esc(n.src)}</b></span><span>·</span><span>${n.d}</span>${n.cr?`<span>·</span><span>Foto: ${esc(n.cr)}</span>`:""}${n.tr?`<span>·</span><span>traduzione automatica</span>`:""}`:"<span>Scheda dimostrativa della sezione</span>"}</div>
  <div class="why"><b>Perché ti interessa</b>${esc(n.why)}</div>${n.extra?`<div class="extra">${n.extra}</div>`:""}</div>
+ <div class="abar">${window.speechSynthesis?`<button class="ls" data-a="listen" data-id="${n.id}">▶ Ascolta</button>`:""}<button data-a="save" data-id="${n.id}" class="${sv?"on":""}"><span class="lb">${sv?"Salvata ✓":"Salva"}</span></button>${n.url?`<a href="${n.url}" target="_blank" rel="noopener">Originale</a>`:""}<button data-a="more" data-id="${n.id}">Altro</button></div>
  </article>`}
 let io;function reveal(){const f=$("#feed");if(io)io.disconnect();const cs=[...f.querySelectorAll(".card")];if(!cs.length)return;cs.forEach(c=>c.classList.add("in"));
  try{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.dataset.tone)setTone(e.target.dataset.tone);const i=cs.indexOf(e.target)+1;$("#count").textContent=i+" / "+cs.length;$("#prog i").style.width=(i/cs.length*100)+"%"}}),{root:f,threshold:.55});cs.forEach(c=>io.observe(c))}catch(e){cs.forEach(c=>c.classList.add("in"))}
  setTimeout(()=>cs.forEach(c=>c.classList.add("in")),2500)}
-function renderFeed(){const l=ordered();$("#count").textContent="1 / "+l.length;$("#feed").innerHTML=l.length?l.map(card).join(""):`<div class="empty">Nessuna notizia in questa sezione.</div>`;reveal()}
+function renderFeed(){const l=ordered();$("#count").textContent="1 / "+l.length;$("#feed").innerHTML=l.length?l.map((n,i,a)=>card(n,i,a)).join(""):`<div class="empty">Nessuna notizia in questa sezione.</div>`;reveal()}
 function renderSaved(){const q=$("#q").value.toLowerCase().trim();const l=items.filter(n=>st.saved.includes(n.id)&&(!q||(n.t+n.b+n.src+SECTIONS[n.s].n).toLowerCase().includes(q)));
  $("#savedList").innerHTML=l.length?l.map(n=>`<div class="row"><small style="color:var(--mute)">${SECTIONS[n.s].e} ${SECTIONS[n.s].n}${n.d?" · "+n.d:""}</small><h3>${esc(n.t)}</h3><p>${n.url?"dal "+esc(n.src):"Esempio"}</p><div class="acts">${n.url?`<a href="${n.url}" target="_blank" rel="noopener">Originale ↗</a><a href="${wa(n)}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button data-a="save" data-id="${n.id}">Rimuovi</button></div></div>`).join(""):`<div class="empty">${q?"Nessun risultato.":"Non hai ancora salvato nulla.<br>Tocca “Salva” su una notizia."}</div>`}
 function renderPrefs(){const tot=Object.values(st.votes).length;
@@ -467,7 +506,8 @@ function renderPrefs(){const tot=Object.values(st.votes).length;
  $("#prefs").innerHTML=`<h1>Profilo</h1>
  <div class="set"><b>Aspetto</b>Chiaro o scuro (di partenza: scuro).<br><button onclick="tg('light')">Chiaro</button> <button onclick="tg('dark')">Scuro</button></div>
  <div class="set"><b>Cosa hai insegnato al feed (${tot} voti)</b>${rows}<small style="color:var(--mute)">“Mi interessa” fa salire la sezione, “Non mi interessa” la fa scendere.</small></div>
- <div class="set"><b>Come funziona</b>Tutte le schede sono notizie vere, lette alla fonte e tradotte in italiano, con il link all'originale. Una sezione senza notizie valide resta vuota. Sotto il titolo vedi quanto è recente l'ultima notizia: se leggi “in ritardo”, l'aggiornamento del mattino non ha portato novità.</div>
+ <div class="set"><b>Versione</b>Radar v52<br><small style="color:var(--mute)">Se non vedi le novità: togli l'icona dalla Home e riaggiungila.</small></div>
+ <div class="set"><b>Come funziona</b>Le schede con il bollino “Anteprima” mostrano solo come sarà la sezione; le altre sono notizie vere, lette alla fonte. Ogni mattina alle 6:23 Radar si aggiorna con notizie nuove, tradotte in italiano; la fonte è sempre indicata con il link all'originale.</div>
  <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• Le traduzioni sono fatte da Claude: per cifre e dati controlla sempre l'originale.<br>• Le notifiche non sono ancora attive.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
  <div class="set"><button onclick="if(confirm('Cancellare salvati e voti?')){st={saved:[],votes:{},theme:st.theme};save();renderAll()}">Azzera dati</button></div>`}
 function tg(t){st.theme=t;save();theme()}
@@ -475,12 +515,17 @@ function renderAll(){chips();renderFeed();renderSaved();renderPrefs()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
  if(a==="save"){const i=st.saved.indexOf(id);i<0?st.saved.push(id):st.saved.splice(i,1);toast(i<0?"Salvata nell'archivio":"Rimossa")}
  if(a==="up"||a==="down"){const v=a==="up"?1:-1;if(st.votes[id]===v){delete st.votes[id]}else{st.votes[id]=v;toast(v===1?"Ne vedrai di più così":"Ne vedrai meno così")}}
- if(a==="li"){openLi(items.find(n=>n.id===id));return}
+ if(a==="closemore"){closeMore();return}
+ if(a==="more"){openMore(id);return}
+ if(a==="li"){closeMore();openLi(items.find(n=>n.id===id));return}
  if(a==="listen"){listen(items.find(n=>n.id===id),b);return}
- save();document.querySelectorAll(`[data-id="${id}"]`).forEach(x=>{const k=x.dataset.a;if(k==="up")x.classList.toggle("on",st.votes[id]===1);if(k==="down")x.classList.toggle("on",st.votes[id]===-1);if(k==="save"&&x.closest(".rail")){const on=st.saved.includes(id);x.classList.toggle("on",on);const s=x.querySelector("small");if(s)s.textContent=on?"Salvata":"Salva"}});renderSaved();renderPrefs()});
+ if(a==="up"||a==="down")closeMore();
+ save();document.querySelectorAll(`[data-id="${id}"]`).forEach(x=>{const k=x.dataset.a;if(k==="up")x.classList.toggle("on",st.votes[id]===1);if(k==="down")x.classList.toggle("on",st.votes[id]===-1);if(k==="save"&&x.closest(".abar")){const on=st.saved.includes(id);x.classList.toggle("on",on);const s=x.querySelector(".lb");if(s)s.textContent=on?"Salvata ✓":"Salva"}});renderSaved();renderPrefs()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#app").dataset.v=b.dataset.v;if(b.dataset.v==="feed"){window.__tone&&setTone(window.__tone)}else{document.documentElement.style.background="";document.body.style.background="";const mm=document.querySelector('meta[name="theme-color"]');if(mm)mm.content="#0b0d14"};$("#"+b.dataset.v).classList.add("on");$("#chips").style.display=b.dataset.v==="feed"?"flex":"none";__fit()});
 $("#q").oninput=renderSaved;
-$("#feed").addEventListener("click",e=>{const t=e.target.closest(".txt");if(t&&!e.target.closest("a,button"))t.classList.toggle("open")});
+function openMore(id){const n=items.find(x=>x.id===id);if(!n)return;$("#moreT").textContent=n.t;["mUp","mDown","mLi"].forEach(k=>$("#"+k).dataset.id=id);$("#mUp").classList.toggle("on",st.votes[id]===1);$("#mDown").classList.toggle("on",st.votes[id]===-1);const w=$("#mWa");if(n.url){w.href=wa(n);w.style.display="flex"}else w.style.display="none";$("#more").classList.add("on")}
+function closeMore(){$("#more").classList.remove("on")}
+$("#more").addEventListener("click",e=>{if(e.target.id==="more")closeMore()});
 
 /* Ascolta: lettura ad alta voce con la voce italiana del telefono */
 let lsBtn=null;
@@ -502,14 +547,15 @@ function closeLi(){$("#li").classList.remove("on")}
 $("#liCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#liText").value);toast("Testo copiato")}catch(e){$("#liText").select();toast("Tieni premuto e scegli Copia")}};
 $("#liImgCopy").onclick=()=>$("#liImg").toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":b})]);toast("Immagine copiata")}catch(e){toast("Tieni premuta l'immagine → Salva in Foto")}});
 /* notizie del giorno, se la pipeline è attiva */
-fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){items=j;fresh();renderAll()}}).catch(()=>{});
+fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){const have=new Set(j.map(n=>n.s));items=j.concat(NEWS.filter(n=>!n.real&&!have.has(n.s)));renderAll()}}).catch(()=>{});
 
 (function(){const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none";document.body.appendChild(pr);const pf=document.createElement("div");pf.style.cssText="position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none";document.body.appendChild(pf);
  const sa=window.navigator.standalone||matchMedia("(display-mode:standalone)").matches;
  window.__fit=function(){const st=pr.offsetHeight||0,ih=window.innerHeight;window.__dbg={ih:ih,st:st,sh:screen.height,hh:ih};document.documentElement.style.setProperty("--st",(st||59)+"px");{const ex=59;document.documentElement.style.setProperty("--ext",ex+"px");{const F=pf.offsetHeight||ih;const stt=st||(F>ih+2?59:0);document.documentElement.style.setProperty("--stp",(sa?0:stt)+"px");document.documentElement.style.setProperty("--cx",(sa?35:Math.max(0,F-ih-stt))+"px");window.__dbg.F=F}{const hd=document.querySelector("header");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}{const fd=document.getElementById("feed");if(fd&&fd.clientHeight)document.documentElement.style.setProperty("--fh",fd.clientHeight+"px")}document.documentElement.classList.toggle("xf",!!(sa&&ex>0))}document.documentElement.style.setProperty("--vh",ih+"px")};
  __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);try{const ro=new ResizeObserver(()=>__fit());ro.observe(document.querySelector("header"));ro.observe(document.getElementById("feed"))}catch(e){}if(sa)document.documentElement.classList.add("sa");else document.documentElement.classList.add("nsa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
-$('#ver').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});chips();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v51").catch(()=>{});
+document.querySelector('header .brand').appendChild(document.querySelector('#app > nav'));
+$('#ver').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});chips();renderAll();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v52").catch(()=>{});
 </script>
 <script>if(window.navigator.standalone||matchMedia("(display-mode:standalone)").matches)document.addEventListener("touchmove",function(e){if(!e.target.closest("#feed,.page,.txt.open,#chips,textarea,.sheet"))e.preventDefault()},{passive:false})</script>
 </body>
