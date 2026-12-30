@@ -330,19 +330,19 @@ html body #app .card .top{position:static!important;flex:none;display:flex;align
 html body #app .card .top .pill{background:none;border:0;padding:0;font-size:14px;letter-spacing:.6px;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
 html body #app .card .top .pill.gold{background:#ffd24a;color:#3a2a00;padding:3px 9px;border-radius:99px;font-size:12px}
 html body #app .card .top .cnt{margin-left:auto;font-size:13px;font-weight:600;opacity:.75}
-html body #app .card .txt{position:static!important;flex:1;min-height:0;overflow-y:auto!important;max-height:none!important;padding:0 0 12px!important;-webkit-overflow-scrolling:touch}
+html body #app .card .txt{position:static!important;flex:1;min-height:0;overflow-y:auto!important;max-height:none!important;padding:0 0 16px!important;-webkit-overflow-scrolling:touch}
 html body #app .card h2{font-size:clamp(26px,7.4vw,32px)!important;line-height:1.14!important;margin:0 0 14px!important;display:block;-webkit-line-clamp:unset;text-shadow:none}
 html body #app .card .body{font-size:clamp(18px,5vw,21px)!important;line-height:1.5!important;color:#fff!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;margin:0 0 14px!important;opacity:.95!important}
 html body #app .card .src{font-size:14px;color:rgba(255,255,255,.75)!important;margin-bottom:14px}
 html body #app .card .why{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.25)!important;border-radius:0!important;padding:12px 0 0!important;font-size:16px;line-height:1.45;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #app .card .why b{font-size:12px;margin-bottom:4px}
 html body #app .card .extra{font-size:15px}
-.abar{flex:none;display:flex;gap:8px;padding:10px 0 calc(var(--cx,0px) + 14px);border-top:1px solid rgba(255,255,255,.16)}
+.abar{flex:none;display:flex;gap:8px;padding:10px 0 calc(var(--cx,0px) + 36px);border-top:1px solid rgba(255,255,255,.16)}
 .abar>*{flex:1;min-width:0;height:54px;padding:0 4px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
 .abar>*:active{transform:scale(.96)}
 .abar>.ls{flex:1.35;margin:0;border:0;border-radius:16px;padding:0;background:#fff;color:#111;font-size:16px;letter-spacing:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .abar>.on{background:#ffd24a;color:#3a2a00}
-html body #app .page{padding:calc(var(--hh,90px) + 10px) 18px calc(var(--cx,0px) + 30px)!important}
+html body #app .page{padding:calc(var(--hh,90px) + 10px) 18px calc(var(--cx,0px) + 60px)!important}
 .page h1{font-size:30px}
 .row h3{font-size:19px}.row p{font-size:15px}.row .acts button,.row .acts a{padding:14px 4px;font-size:15px}
 .set{font-size:16px}.set button{padding:13px 16px;font-size:15px}
@@ -355,7 +355,7 @@ html body #app .page{padding:calc(var(--hh,90px) + 10px) 18px calc(var(--cx,0px)
 <body>
 <div id="app" data-v="feed"><div id="bfade"></div>
  <header>
-  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v52</div></div><small id="count"></small></div>
+  <div class="brand"><div><b>Radar<i>.</i></b><div class="date" id="date"></div><div id="ver" style="font-size:10px;opacity:.55;margin-top:2px;letter-spacing:.5px">v53</div></div><small id="count"></small></div>
   <div class="chips" id="chips"></div>
   <div id="prog"><i></i></div>
  </header>
@@ -506,7 +506,7 @@ function renderPrefs(){const tot=Object.values(st.votes).length;
  $("#prefs").innerHTML=`<h1>Profilo</h1>
  <div class="set"><b>Aspetto</b>Chiaro o scuro (di partenza: scuro).<br><button onclick="tg('light')">Chiaro</button> <button onclick="tg('dark')">Scuro</button></div>
  <div class="set"><b>Cosa hai insegnato al feed (${tot} voti)</b>${rows}<small style="color:var(--mute)">“Mi interessa” fa salire la sezione, “Non mi interessa” la fa scendere.</small></div>
- <div class="set"><b>Versione</b>Radar v52<br><small style="color:var(--mute)">Se non vedi le novità: togli l'icona dalla Home e riaggiungila.</small></div>
+ <div class="set"><b>Versione</b>Radar v53<br><small style="color:var(--mute)">Se non vedi le novità: togli l'icona dalla Home e riaggiungila.</small></div>
  <div class="set"><b>Come funziona</b>Le schede con il bollino “Anteprima” mostrano solo come sarà la sezione; le altre sono notizie vere, lette alla fonte. Ogni mattina alle 6:23 Radar si aggiorna con notizie nuove, tradotte in italiano; la fonte è sempre indicata con il link all'originale.</div>
  <div class="set"><b>Limiti da conoscere</b>• Molti giornali (NYT, FT, WSJ) hanno paywall: l'app mostra titolo e fonte, ma l'articolo intero può richiedere abbonamento.<br>• Le traduzioni sono fatte da Claude: per cifre e dati controlla sempre l'originale.<br>• Le notifiche non sono ancora attive.<br>• Investimenti: solo informazione, mai consiglio di acquisto o vendita.<br>• Bandi: verifica sempre con il commercialista.</div>
  <div class="set"><button onclick="if(confirm('Cancellare salvati e voti?')){st={saved:[],votes:{},theme:st.theme};save();renderAll()}">Azzera dati</button></div>`}
@@ -555,7 +555,7 @@ fetch("feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&
  __fit();["resize","orientationchange","pageshow","visibilitychange"].forEach(e=>addEventListener(e,()=>setTimeout(__fit,60)));setTimeout(__fit,300);setTimeout(__fit,1200);try{const ro=new ResizeObserver(()=>__fit());ro.observe(document.querySelector("header"));ro.observe(document.getElementById("feed"))}catch(e){}if(sa)document.documentElement.classList.add("sa");else document.documentElement.classList.add("nsa");addEventListener("scroll",()=>{if(document.documentElement.classList.contains("xf")&&scrollY)scrollTo(0,0)},{passive:true})})();
 document.querySelector('header .brand').appendChild(document.querySelector('#app > nav'));
 $('#ver').onclick=()=>{const d=window.__dbg||{};toast('inner '+d.ih+' · alto '+d.st+' · schermo '+d.sh+' · app '+Math.round($('#app').getBoundingClientRect().height)+' · '+((navigator.standalone||matchMedia('(display-mode:standalone)').matches)?'app':'browser'))};theme();$('#date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});chips();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v52").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v53").catch(()=>{});
 </script>
 <script>if(window.navigator.standalone||matchMedia("(display-mode:standalone)").matches)document.addEventListener("touchmove",function(e){if(!e.target.closest("#feed,.page,.txt.open,#chips,textarea,.sheet"))e.preventDefault()},{passive:false})</script>
 </body>
